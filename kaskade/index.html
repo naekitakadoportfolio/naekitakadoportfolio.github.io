@@ -45,6 +45,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div class="app">
 <aside class="side" id="side" aria-label="Main navigation">
 <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#17283A" stroke="#29384A"/><path d="M8 20 L13 10 L17 16 L22 8" fill="none" stroke="#20C997" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="8" r="2" fill="#D6B56D"/></svg><div><b>Kaskade</b><small>Merchant Intelligence</small></div></div>
+<div class="tg"><button id="tgNav" aria-pressed="false" title="Show menu labels" aria-label="Show menu labels"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button><button id="tgInfo" aria-pressed="false" title="Show explanations" aria-label="Show explanations"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
 <nav class="nav" id="nav"></nav>
 <div class="foot">Discovery prototype. All records are demonstration data. No external services are connected.</div>
 </aside>
@@ -299,6 +300,23 @@ details.crit summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:36p
 .fcta:hover{border-color:var(--em)}.fcta svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--em);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .fcta b{display:block;font-size:17px}.fcta span{font-size:14px;color:var(--mut)}
 .fcol{display:flex;flex-direction:column;gap:14px}
+
+/* Icon rail, explanation toggle, collapsible cards */
+@media(min-width:701px){body:not(.wide) .app{grid-template-columns:72px minmax(0,1fr)}
+ body:not(.wide) .brand b,body:not(.wide) .brand small,body:not(.wide) .nav span,body:not(.wide) .side .foot,body:not(.wide) .ngrp{display:none}
+ body:not(.wide) .nav a{justify-content:center}body:not(.wide) .brand{justify-content:center;padding-inline:0}
+ body:not(.wide) .ngrp+a{margin-top:10px;box-shadow:0 -1px 0 var(--line)}body:not(.wide) .ngrp+a[aria-current]{box-shadow:inset 2px 0 0 var(--em),0 -1px 0 var(--line)}}
+@media(min-width:701px) and (max-width:1100px){body.wide .app{grid-template-columns:248px minmax(0,1fr)}body.wide .brand b,body.wide .brand small,body.wide .nav span,body.wide .ngrp{display:block}body.wide .nav a{justify-content:flex-start}}
+.tg{display:flex;gap:6px;padding:0 6px 12px;flex-wrap:wrap}
+body:not(.wide) .tg{flex-direction:column;align-items:center}
+.tg button{background:var(--card);border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:grid;place-items:center;color:var(--mut)}
+.tg button[aria-pressed=true]{color:var(--em);border-color:#20C99766}
+.tg svg,.cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.lite .head p,body.lite .card>p.mut,body.lite .card>span.mut:not(.tn),body.lite .proto,body.lite .card>.leg+p,body.lite .kpi .d{display:none}
+.cbtn{background:none;border:0;color:var(--mut);width:32px;height:32px;display:grid;place-items:center;border-radius:6px;flex:none;margin-left:auto}
+.cbtn:hover{background:var(--el);color:var(--ink)}
+.card.min>*:not(.ch){display:none!important}.card.min .cbtn svg{transform:rotate(-90deg)}
+.ch{flex-wrap:nowrap}
 .brief{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px}
 </style>
 
@@ -1023,5 +1041,19 @@ function route(){const h=location.hash.slice(1);let v=NAV.some(n=>n[0]===h)?h:"o
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+navKey));
  drawer(false);scrollTo(0,0);}
 addEventListener('hashchange',route);route();
+
+/* View preferences: icon rail, explanations, collapsed cards */
+{const P=(()=>{try{return JSON.parse(localStorage.getItem('kx-ui')||'{}')}catch(e){return{}}})();P.min=P.min||{};
+ const save=()=>{try{localStorage.setItem('kx-ui',JSON.stringify(P))}catch(e){}};
+ const apply=()=>{document.body.classList.toggle('wide',!!P.wide);document.body.classList.toggle('lite',!P.info);
+  $('tgNav').setAttribute('aria-pressed',!!P.wide);$('tgNav').title=P.wide?"Hide menu labels":"Show menu labels";
+  $('tgInfo').setAttribute('aria-pressed',!!P.info);$('tgInfo').title=P.info?"Hide explanations":"Show explanations";};
+ $('tgNav').onclick=()=>{P.wide=!P.wide;save();apply();};$('tgInfo').onclick=()=>{P.info=!P.info;save();apply();};apply();
+ const chev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ const key=c=>(c.closest('.view')?.id||'')+':'+(c.querySelector('.ch h3')?.textContent||'').trim().slice(0,40);
+ const deco=()=>{document.querySelectorAll('.view.on .card>.ch').forEach(h=>{const c=h.parentElement;if(!h.querySelector('.cbtn')){const b=document.createElement('button');b.className='cbtn';b.innerHTML=chev;h.appendChild(b);}
+  const k=key(c),b=h.querySelector('.cbtn');c.classList.toggle('min',!!P.min[k]);b.setAttribute('aria-expanded',!P.min[k]);b.setAttribute('aria-label',(P.min[k]?'Show ':'Hide ')+(h.querySelector('h3')?.textContent||'card'));});};
+ document.addEventListener('click',e=>{const b=e.target.closest('.cbtn');if(!b)return;e.stopPropagation();const c=b.closest('.card'),k=key(c);P.min[k]=!P.min[k];if(!P.min[k])delete P.min[k];save();deco();},true);
+ addEventListener('hashchange',()=>setTimeout(deco,0));new MutationObserver(()=>{clearTimeout(deco.t);deco.t=setTimeout(deco,30)}).observe(document.querySelector('main'),{childList:true,subtree:true});deco();}
 }</script>
 </body></html>
