@@ -26,6 +26,7 @@ npx serve kaskade
 
 - Phase 1: repository audit and data architecture — done
 - Phase 2: Discovery Intelligence UI with demonstration data — done
-- Phases 3–7: connectors, website research, AI engine, CRM sync, testing and security — awaiting approval and Kaskade's inputs (see the Questions in the Reports view)
+- Strategic Merchant Discovery upgrade, Track A (prototype): Hub Overview with roadmap, Discovery Engine (10 filters, research history), Web Intelligence, AI Research Agent (commands, hypotheses, token and cost tracking, caching), Decision Maker Finder (role map, Sales Navigator manual verification), Whale Scoring (per-score evidence, missing info, adjustments with audit trail, editable criteria), discovered-company intelligence profiles with Generate Merchant Briefing, Salesforce Handoff (field map, duplicate check, approval-gated CSV export), Developer Mode — done. See `docs/PHASE0-AUDIT-UPGRADE.md`
+- Track B (private repo, Supabase, live connectors, Claude API): awaiting approval and Kaskade's inputs
 
 Demo interactions (stage changes, merges, promotions, notes, overrides) last only until the page is reloaded. Saved searches are kept in your browser.

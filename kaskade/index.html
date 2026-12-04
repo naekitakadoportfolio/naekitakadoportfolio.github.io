@@ -246,17 +246,17 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 
 <style>
 .dtag{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}
-.dF{color:var(--em);border-color:#20C99755}.dI{color:var(--tq);border-color:#43D9C355}.dU{color:var(--mut);border-color:var(--line)}
-.cost{font-size:11px;font-weight:700;border-radius:4px;padding:2px 7px}.cFree{background:#20C9971c;color:var(--em)}.cRestricted{background:#E8A85C1f;color:var(--amb)}.cPaid{background:#D6B56D22;color:var(--gold)}
+.dF{color:var(--em);border-color:#20C99755}.dI{color:var(--tq);border-color:#43D9C355}.dU{color:var(--mut);border-color:var(--line)}.dH{color:var(--amb);border-color:#E8A85C55}
+.cost{font-size:11px;font-weight:700;border-radius:4px;padding:2px 7px;white-space:nowrap}.cFree{background:#20C9971c;color:var(--em)}.cRestricted{background:#E8A85C1f;color:var(--amb)}.cPaid{background:#D6B56D22;color:var(--gold)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .fgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
-.fgrid input,.fgrid select{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;min-height:42px;color:var(--ink);font-weight:400}
+.fgrid input,.fgrid select,.fgrid textarea{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;min-height:42px;color:var(--ink);font-weight:400}
 .rc{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .rc h3{font-size:15px}.rc .meta{font-size:12px;color:var(--mut)}.rc .acts2{display:flex;flex-wrap:wrap;gap:6px}
 .btn.sm{padding:6px 10px;min-height:36px;font-size:13px}
 .dup{font-size:12px;color:var(--amb);border:1px dashed #E8A85C77;border-radius:6px;padding:6px 8px}
-.kv{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;align-items:start}
-.kv:first-child{border:0}.kv .k{color:var(--mut);font-size:13px;font-weight:600}.kv small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.kv{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;align-items:start}
+.kv:first-child{border:0}.kv .k{color:var(--mut);font-size:13px;font-weight:600}.kv small{display:block;color:var(--mut);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
 @media(max-width:700px){.kv{grid-template-columns:minmax(0,1fr) auto}.kv .k{grid-column:1/-1}}
 .wrow{display:grid;grid-template-columns:200px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px;padding:6px 0}
 .wrow input[type=range]{width:100%;accent-color:var(--em)}
@@ -265,87 +265,159 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 .spark{display:flex;align-items:flex-end;gap:4px;height:90px}.spark i{flex:1;background:var(--tq);border-radius:3px 3px 0 0;opacity:.85;min-height:2px}
 .spark i.cur{background:var(--em);opacity:1}
 .toast{position:fixed;right:20px;bottom:20px;background:var(--el);border:1px solid var(--em);border-radius:10px;padding:12px 16px;font-size:14px;z-index:30;max-width:360px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:1100px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.road{grid-template-columns:minmax(0,1fr)}}
+.mod{background:var(--el);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink)}
+.mod:hover{border-color:var(--tq)}.mod svg{width:22px;height:22px;fill:none;stroke:var(--tq);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mod b{font-size:16px}.mod span{font-size:13px;color:var(--mut)}.mod em{font-style:normal;font-size:12px;color:var(--em);margin-top:4px}
+.cmds{display:flex;flex-wrap:wrap;gap:6px}.cmds button{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--ink);text-align:left;min-height:36px}
+.cmds button:hover{border-color:var(--tq)}
+.asrow{display:flex;gap:8px;flex-wrap:wrap}.asrow input{flex:1 1 260px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:16px;min-height:42px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.ln:first-child{border:0}.ln small{display:block;color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+.sub{font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 2px}
+@media(max-width:700px){#srctab{display:block}table.stack[style*="min-width"]{min-width:0!important}}
+pre.csv{max-width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;overflow-x:auto;max-height:180px;margin:0;white-space:pre}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}.chk input{width:20px;height:20px;accent-color:var(--em)}
+details.crit summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:36px}
+#dcost{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){#dcost{grid-template-columns:minmax(0,1fr)}}
+.ln>.dtag,.kv>.dtag{align-self:start;justify-self:end}.fact .lbl{flex-wrap:wrap;justify-content:flex-start!important}
+.brief{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px}
 </style>
 
 <section class="view" id="v-discovery">
-<div class="head"><div><span class="demo">Demonstration data · no live connectors</span><h1>Discovery Intelligence feeds the Strategic CRM</h1><p>Find merchants, research them from approved public sources, qualify them on evidence, then promote the best ones into Strategic Accounts. AI runs only on records you select.</p></div></div>
+<div class="head"><div><span class="demo">Demonstration data · connectors simulated</span><h1>The Intelligence Hub finds a few whales and feeds the Strategic CRM</h1><p>Quality over quantity: research merchants from approved public sources, score them on evidence, brief Max, and hand verified accounts to Salesforce. AI runs only when you trigger it.</p></div></div>
 <div class="bento">
-<div class="card kpi s3"><span class="lbl">Companies discovered</span><b id="dk1"></b><span class="d" id="dk1d"></span></div>
-<div class="card kpi s3"><span class="lbl">In research queue</span><b id="dk2"></b><span class="d">Saved, awaiting source research</span></div>
-<div class="card kpi s3"><span class="lbl">AI qualification queue</span><b id="dk3"></b><span class="d">Selected by you for a Claude run</span></div>
-<div class="card kpi s3 gold"><span class="lbl">Promoted to Strategic Accounts</span><b id="dk4"></b><span class="d">After human approval</span></div>
-<div class="card s8"><div class="ch"><h3>Discovery activity, last 14 days</h3><button class="go" data-go="usage">Cost &amp; usage →</button></div><div class="spark" id="dspark" aria-label="Companies discovered per day"></div><div class="leg"><span style="--c:var(--tq)">Companies discovered per day (demo)</span><span style="--c:var(--em)">Today</span></div></div>
-<div class="card s4"><div class="ch"><h3>Research sources</h3><button class="go" data-go="sources">All sources →</button></div><div id="dsrcmini" style="display:flex;flex-direction:column;gap:8px"></div></div>
-<div class="card s7"><div class="ch"><h3>New company discoveries</h3><button class="go" data-go="dsearch">Merchant discovery →</button></div><table class="stack"><thead><tr><th>Company</th><th>Industry</th><th>Country</th><th>Found via</th><th>Status</th></tr></thead><tbody id="dnew"></tbody></table></div>
-<div class="card s5"><div class="ch"><h3>Market signals</h3><button class="go" data-go="dsignals">Signal feed →</button></div><div class="sig" id="dsigmini"></div></div>
-<div class="card s4"><div class="ch"><h3>Research queue</h3></div><div id="dqueue" style="display:flex;flex-direction:column;gap:8px"></div></div>
-<div class="card s4"><div class="ch"><h3>AI qualification queue</h3><span class="aitag" id="dbudget"></span></div><div id="daiq" style="display:flex;flex-direction:column;gap:8px"></div></div>
-<div class="card s4"><div class="ch"><h3>Saved searches</h3></div><div id="dsaved" style="display:flex;flex-direction:column;gap:8px"></div><h3 style="font-size:15px;margin-top:6px">Recently verified accounts</h3><div id="dver" style="display:flex;flex-direction:column;gap:6px"></div></div>
+<div class="card kpi s3"><span class="lbl">New companies discovered</span><b id="dk1"></b><span class="d" id="dk1d"></span></div>
+<div class="card kpi s3"><span class="lbl">AI qualification queue</span><b id="dk3"></b><span class="d">Waiting for a manual AI trigger</span></div>
+<div class="card kpi s3 gold"><span class="lbl">Strategic whales (Tier A)</span><b id="dk2"></b><span class="d">Across discovery and CRM</span></div>
+<div class="card kpi s3"><span class="lbl">Promoted to Strategic CRM</span><b id="dk4"></b><span class="d">After human approval</span></div>
+<div class="card s8"><div class="ch"><h3>Research activity, last 14 days</h3><button class="go" data-go="usage">Developer Mode →</button></div><div class="spark" id="dspark" aria-label="Research actions per day"></div><div class="leg"><span style="--c:var(--tq)">Research actions per day (demo)</span><span style="--c:var(--em)">Today</span></div></div>
+<div class="card s4"><div class="ch"><h3>Source connector status</h3><button class="go" data-go="sources">Connectors →</button></div><div id="dsrcmini" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="card s7"><div class="ch"><h3>New company discoveries</h3><button class="go" data-go="dsearch">Discovery Engine →</button></div><table class="stack"><thead><tr><th>Company</th><th>Industry</th><th>HQ</th><th>Found via</th><th>Status</th></tr></thead><tbody id="dnew"></tbody></table></div>
+<div class="card s5"><div class="ch"><h3>Priority market signals</h3><button class="go" data-go="dsignals">Signal feed →</button></div><div class="sig" id="dsigmini"></div></div>
+<div class="card s4"><div class="ch"><h3>Strategic accounts</h3><button class="go" data-go="strategic">CRM →</button></div><div id="dstrat" style="display:flex;flex-direction:column;gap:8px"></div><span class="sub">Recently verified</span><div id="dver" style="display:flex;flex-direction:column;gap:6px"></div></div>
+<div class="card s4"><div class="ch"><h3>AI qualification queue</h3><span class="aitag" id="dbudget"></span></div><div id="daiq" style="display:flex;flex-direction:column;gap:8px"></div><span class="sub" id="dqh"></span><div id="dqueue" style="display:flex;flex-direction:column;gap:6px"></div></div>
+<div class="card s4"><div class="ch"><h3>Saved searches</h3><button class="go" data-go="dsearch">Search →</button></div><div id="dsaved" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="card s6"><div class="ch"><h3>Recent merchant briefings</h3></div><div id="dbriefs" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="card s6"><div class="ch"><h3>Research cost dashboard</h3><button class="go" data-go="usage">Details →</button></div><div class="acts" id="dcost"></div><p class="mut" style="font-size:12px;margin:0" id="dcostn"></p></div>
+<div class="card s12"><div class="ch"><h3>Merchant Intelligence Hub</h3><span class="vtag">Development roadmap</span></div><div class="road" id="droad"></div></div>
 </div>
 </section>
 
 <section class="view" id="v-dsearch">
-<div class="head"><div><span class="demo">Searches demonstration records only</span><h1>Merchant discovery</h1><p>Search discovered companies by name, industry, jurisdiction, business model, merchant category or payment keywords. Every result is checked for duplicates against existing CRM records before you save it.</p></div></div>
+<div class="head"><div><span class="demo">Searches demonstration records only</span><h1>Discovery Engine</h1><p>Find a small number of high-value merchants. Results are checked for duplicates against the Strategic CRM before saving. Company size is shown for context and adds no points to a score.</p></div></div>
 <div class="card"><form class="fgrid" id="dform">
 <label>Company name<input id="f-name" placeholder="e.g. Halcyon"></label>
 <label>Industry<select id="f-ind"></select></label>
 <label>Country or jurisdiction<select id="f-ctry"></select></label>
+<label>Company size<select id="f-size"></select></label>
 <label>Business model<select id="f-model"></select></label>
 <label>Merchant category<select id="f-mcc"></select></label>
 <label>Payment keywords<input id="f-kw" placeholder="e.g. stablecoin, cross-border"></label>
+<label>Crypto adoption<select id="f-cry"><option value="">Any</option><option>Documented</option><option>Not documented</option><option>Unknown</option></select></label>
+<label>International expansion<select id="f-exp"><option value="">Any</option><option value="y">Has an expansion signal</option></select></label>
+<label>Public announcements<select id="f-ann"><option value="">Any</option><option value="y">In the last 90 days</option></select></label>
 </form>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn" id="dsave">Save search criteria</button><button class="btn sec" id="dclear">Clear</button><span class="mut" id="dcount" style="font-size:13px"></span></div></div>
 <div class="sa" id="dres" style="margin-top:14px"></div>
+<div class="card" style="margin-top:14px"><div class="ch"><h3>Research history</h3><span class="mut" style="font-size:12px">Logged to research_activity_logs</span></div><div id="dhist"></div></div>
 </section>
 
 <section class="view" id="v-sources">
-<div class="head"><div><h1>Research sources and connectors</h1><p>Each source has its own adapter. Keys live only in server-side environment variables. Free access doesn't mean unrestricted commercial reuse, so each connector shows its terms. Limits marked "our cap" are throttles we set ourselves.</p></div></div>
-<div class="card"><table class="stack"><thead><tr><th>Source</th><th>Cost</th><th>Status</th><th>Authentication</th><th>Rate limit</th><th>Usage restrictions</th><th class="num">Today</th></tr></thead><tbody id="srctab"></tbody></table>
-<p class="mut" style="font-size:12px;margin:0">Status shows the prototype's state. No connector makes live requests yet; adapters ship in Phases 3 and 4. Re-check each provider's current terms and limits before enabling it.</p></div>
+<div class="head"><div><h1>Source connectors</h1><p>Each source has its own adapter. Keys live only in server-side environment variables. Free access doesn't mean unrestricted commercial reuse, so each connector shows its licensing terms. Limits marked "our cap" are throttles we set ourselves.</p></div></div>
+<div class="card"><div style="overflow-x:auto"><table class="stack" style="min-width:980px"><thead><tr><th>Source</th><th>Cost</th><th>Status</th><th>Authentication</th><th>Rate limit</th><th>Licensing</th><th>Last sync</th><th class="num">Records</th><th class="num">Errors</th><th class="num">Today</th></tr></thead><tbody id="srctab"></tbody></table></div>
+<p class="mut" style="font-size:12px;margin:0">Sync figures are simulated: no connector makes live requests in this prototype. Re-check each provider's current terms and limits before enabling it.</p></div>
 </section>
 
 <section class="view" id="v-webres">
-<div class="head"><div><span class="demo">Simulated · no page is fetched</span><h1>Public website research</h1><p>Reads publicly accessible company pages only, after checking robots.txt, at no more than one request per 10 seconds per domain. It never logs in, solves CAPTCHAs, passes paywalls, scrapes LinkedIn or collects private contact details.</p></div></div>
+<div class="head"><div><span class="demo">Simulated · no page is fetched</span><h1>Web Intelligence</h1><p>Investigates a selected company's publicly accessible pages only, after a robots.txt check, at one request per 10 seconds per domain. It never logs in, solves CAPTCHAs, passes paywalls or defeats anti-bot protection.</p></div></div>
 <div class="card"><div class="fgrid"><label>Company website<select id="wsel"></select></label></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="wrun">Run website research</button><span class="mut" style="font-size:13px;align-self:center">Demo results are prepared fictional extractions.</span></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="wrun">Investigate public website</button><span class="mut" style="font-size:13px;align-self:center">Demo results are prepared fictional extractions, stamped with the time you run them.</span></div></div>
 <div class="card" id="wout" style="margin-top:14px"></div>
 </section>
 
 <section class="view" id="v-dsignals">
-<div class="head"><div><span class="demo">Fictional signals</span><h1>Signal feed</h1><p>Every signal carries the company, category, publication date, original source URL, a short summary, why it matters to Kaskade, and its verification status.</p></div>
-<div class="seg" id="dsf" role="group" aria-label="Signal category"></div></div>
+<div class="head"><div><span class="demo">Fictional signals</span><h1>Signal feed</h1><p>Each signal shows the company, category, publication date, original source URL, a short summary, its relevance to Kaskade and its verification status.</p></div>
+<div class="seg" id="dsf" role="group" aria-label="Signal category" style="flex-wrap:wrap"></div></div>
 <div class="card"><table class="stack"><thead><tr><th>Date</th><th>Company</th><th>Category</th><th>Summary</th><th>Relevance to Kaskade</th><th>Status</th></tr></thead><tbody id="dsigtab"></tbody></table></div>
 </section>
 
 <section class="view" id="v-airesearch">
-<div class="head"><div><span class="demo">Simulated · no API call is made</span><h1>AI research engine</h1><p>Claude runs only on companies you select, after deduplication and cached source research. Each line is labelled <span class="dtag dF">Verified fact</span>, <span class="dtag dI">Inference</span> or <span class="dtag dU">Unknown</span>.</p></div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select class="sel" id="asel" aria-label="Company"></select><button class="btn" id="arun">Run AI research</button></div></div>
-<p class="msg" id="amsg"></p>
-<div class="card" id="aout"></div>
+<div class="head"><div><span class="demo">Simulated · no API call is made</span><h1>AI Research Agent</h1><p>Works only from cached research and runs only when you trigger it. Every line is labelled <span class="dtag dF">Verified fact</span>, <span class="dtag dI">Inference</span>, <span class="dtag dH">Hypothesis</span> or <span class="dtag dU">Unknown</span>.</p></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="lbl" for="asel">Context company</label><select class="sel" id="asel"></select></div></div>
+<div class="card ai"><div class="ch"><h3>Research commands</h3><span class="aitag" id="asbudget"></span></div>
+<div class="cmds" id="cmds"></div>
+<form class="asrow" id="asform"><input id="ascmd" placeholder="Ask about the cached research, e.g. companies with cross-border payment needs" aria-label="Research command"><button class="btn" type="submit">Run</button></form>
+<div id="asout"></div></div>
+<div class="card" style="margin-top:14px"><div class="ch"><h3>Company research summary</h3><button class="btn" id="arun">Run AI research on context company</button></div><p class="msg" id="amsg"></p><div id="aout"></div></div>
+</section>
+
+<section class="view" id="v-dmf">
+<div class="head"><div><span class="demo">Fictional people</span><h1>Decision Maker Finder</h1><p>Maps the roles that own payments at each company. A name appears only when it comes from a reliable public source or from your own manual Sales Navigator check. Nothing is harvested from LinkedIn.</p></div>
+<div style="display:flex;gap:8px;align-items:center"><label class="lbl" for="dmsel">Company</label><select class="sel" id="dmsel"></select></div></div>
+<div class="card"><div class="ch"><h3>Role map</h3></div><table class="stack"><thead><tr><th>Role</th><th>Name</th><th>Title</th><th>Source</th><th>Verified</th><th>Confidence</th></tr></thead><tbody id="dmtab"></tbody></table></div>
+<div class="bento" style="margin-top:14px">
+<div class="card s7"><div class="ch"><h3>Sales Navigator manual verification</h3><span class="utag">Manual entry</span></div>
+<p class="mut" style="margin:0;font-size:13px">Look the person up yourself in LinkedIn Sales Navigator, then record what you confirmed. The Hub never opens or reads LinkedIn.</p>
+<form class="fgrid" id="snform">
+<label>Role<select id="snrole"></select></label>
+<label>Name (as confirmed)<input id="snname" autocomplete="off"></label>
+<label>LinkedIn profile URL<input id="snurl" placeholder="https://www.linkedin.com/in/…" inputmode="url" autocomplete="off"></label>
+<label>Confirmed job title<input id="sntitle"></label>
+<label>Company relationship<select id="snrel"><option>Current employee</option><option>Founder or owner</option><option>Board member</option><option>Advisor</option><option>Former employee</option></select></label>
+<label style="grid-column:1/-1">Mutual connection notes<textarea id="snmutual" rows="2"></textarea></label>
+<label style="grid-column:1/-1">Potential introduction path<textarea id="snpath" rows="2"></textarea></label>
+<label style="grid-column:1/-1">Research notes<textarea id="snnotes" rows="2"></textarea></label>
+</form>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="snsave">Record verification</button><span class="msg" id="snmsg"></span></div></div>
+<div class="card s5"><div class="ch"><h3>Manual verifications</h3></div><div id="snlog"></div></div>
+</div>
 </section>
 
 <section class="view" id="v-qualify">
-<div class="head"><div><h1>Qualification model</h1><p>A configurable 100-point model. Missing evidence earns no points. When less than 60% of the weight is evidenced, the company is marked Insufficient information instead of getting a low score.</p></div></div>
+<div class="head"><div><h1>Whale Scoring</h1><p>A configurable 100-point model. Missing evidence earns no points, and big companies get no automatic credit. When less than 60% of the weight is evidenced, the result is Insufficient information.</p></div></div>
 <div class="bento">
 <div class="card s5"><div class="ch"><h3>Weights</h3><span class="tn" id="wtot"></span></div><div id="wsl"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="wreset">Reset to suggested</button></div><p class="msg" id="wmsg"></p>
-<p class="mut" style="font-size:13px;margin:0">Geographic and regulatory eligibility is a pass/fail gate here, not a weighted score. A company in a jurisdiction Kaskade can't serve is disqualified.</p></div>
-<div class="card s7"><div class="ch"><h3>Scores and tiers</h3><span class="mut" style="font-size:12px">A ≥ 75 · B 55–74 · C &lt; 55</span></div><table class="stack"><thead><tr><th>Company</th><th class="num">Score</th><th class="num">Evidenced</th><th>Tier</th><th>Override</th></tr></thead><tbody id="qtab"></tbody></table></div>
+<details class="crit"><summary>Edit scoring criteria</summary><p class="mut" style="font-size:13px;margin:4px 0 8px">Draft until Max confirms Kaskade's ideal merchant profile.</p><div id="critbox" style="display:flex;flex-direction:column;gap:8px"></div></details>
+<p class="mut" style="font-size:13px;margin:0">Geographic and regulatory eligibility is a pass/fail gate, not a weighted score.</p></div>
+<div class="card s7"><div class="ch"><h3>Scores and tiers</h3><span class="mut" style="font-size:12px">A ≥ 75 · B 55–74 · C &lt; 55</span></div><table class="stack"><thead><tr><th>Company</th><th class="num">Score</th><th class="num">Evidenced</th><th>Tier</th><th>Actions</th></tr></thead><tbody id="qtab"></tbody></table></div>
+<div class="card s12" id="qbd"></div>
 </div>
-<div class="card" id="ovbox" hidden style="margin-top:14px"><h3 id="ovt"></h3><div class="fgrid"><label>Override tier<select id="ovtier"><option>A</option><option>B</option><option>C</option><option>Insufficient</option><option>Disqualified</option></select></label></div><label class="lbl" for="ovnote">Reason (required)</label><textarea id="ovnote" placeholder="What evidence justifies the override?"></textarea><div style="display:flex;gap:8px"><button class="btn" id="ovsave">Save override</button><button class="btn sec" id="ovcancel">Cancel</button></div><p class="msg" id="ovmsg"></p></div>
+<div class="card" id="ovbox" hidden style="margin-top:14px"><h3 id="ovt"></h3><div class="fgrid"><label>Override tier<select id="ovtier"><option value="A">A · Strategic whale</option><option value="B">B · Potential whale</option><option value="C">C · Nurture</option><option value="Insufficient">Insufficient information</option><option value="Disqualified">Disqualified</option></select></label></div><label class="lbl" for="ovnote">Reason (required)</label><textarea id="ovnote" placeholder="What evidence justifies the override?"></textarea><div style="display:flex;gap:8px"><button class="btn" id="ovsave">Save override</button><button class="btn sec" id="ovcancel">Cancel</button></div><p class="msg" id="ovmsg"></p></div>
+</section>
+
+<section class="view" id="v-sfh">
+<div class="head"><div><h1>Salesforce Handoff</h1><p>Salesforce stays the official CRM. For now the Hub exports a Salesforce-compatible CSV after a duplicate check and your approval. The API sync is designed but waits for an API-enabled Kaskade account and authorisation.</p></div></div>
+<div class="bento">
+<div class="card s7"><div class="ch"><h3>Ready for handoff</h3><span class="mut" style="font-size:12px">Tier A/B, eligibility passed, or already promoted</span></div><table class="stack"><thead><tr><th>Include</th><th>Company</th><th>Tier</th><th>Duplicate check</th><th>Lead source</th></tr></thead><tbody id="sftab"></tbody></table>
+<label class="chk"><input type="checkbox" id="sfok"> I've reviewed these records and approve them for CRM import</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="sfexp" disabled>Export Salesforce CSV</button><button class="btn sec" id="sfcopy" disabled>Copy CSV</button></div><p class="msg" id="sfmsg"></p>
+<pre class="csv" id="sfpre" hidden></pre></div>
+<div class="card s5"><div class="ch"><h3>Field mapping</h3><span class="mut" style="font-size:12px">Account object</span></div><table class="stack"><thead><tr><th>Hub field</th><th>Salesforce field</th></tr></thead><tbody id="sfmap"></tbody></table>
+<p class="mut" style="font-size:12px;margin:0">Fields ending __c are proposed custom fields for Kaskade's admin to create. No emails or campaigns are ever created.</p></div>
+</div>
 </section>
 
 <section class="view" id="v-usage">
-<div class="head"><div><span class="demo">Demonstration usage</span><h1>Cost and usage</h1><p>The aim is one operator and minimal recurring cost: free official sources first, cached results, deduplication before AI, and hard daily caps on every connector.</p></div></div>
+<div class="head"><div><span class="demo">Simulated usage</span><h1>Developer Mode</h1><p>Runs locally with no paid integrations: every connector and AI call is simulated. Use it to watch request counts, tokens, estimated cost, jobs, cache and errors before anything real is switched on.</p></div></div>
 <div class="bento">
-<div class="card kpi s3"><span class="lbl">Claude calls today</span><b id="uk1"></b><span class="d">Daily cap, set in config</span></div>
-<div class="card kpi s3"><span class="lbl">Cache hit rate</span><b>71%</b><span class="d">Research served from cache</span></div>
-<div class="card kpi s3"><span class="lbl">Duplicates removed before AI</span><b>4</b><span class="d">Each one saves an AI run</span></div>
-<div class="card kpi s3"><span class="lbl">Paid connectors enabled</span><b id="uk4"></b><span class="d">Only the Claude API</span></div>
-<div class="card s7"><h3>Requests today against daily limits</h3><div id="ubars"></div></div>
-<div class="card s5"><h3>Recent errors and throttles</h3><div id="uerr" style="display:flex;flex-direction:column;gap:8px;font-size:14px"></div><p class="mut" style="font-size:12px;margin:0">Logged to research_activity_logs. Crawling only runs inside approved discovery jobs with a page budget.</p></div>
+<div class="card kpi s3"><span class="lbl">Claude runs today</span><b id="uk1"></b><span class="d">Against the daily cap</span></div>
+<div class="card kpi s3"><span class="lbl">Tokens today (in / out)</span><b id="uk2" style="font-size:26px"></b><span class="d">Simulated counts</span></div>
+<div class="card kpi s3"><span class="lbl">Estimated API cost today</span><b id="uk3"></b><span class="d" id="uk3d"></span></div>
+<div class="card kpi s3"><span class="lbl">Cache hit rate</span><b id="uk4"></b><span class="d">AI requests answered from cache</span></div>
+<div class="card s4"><h3>Connectors: free and paid</h3><div id="ufp" style="display:flex;flex-direction:column;gap:6px;font-size:14px"></div></div>
+<div class="card s8"><h3>API requests today against daily limits</h3><div id="ubars"></div></div>
+<div class="card s7"><h3>Research job history</h3><table class="stack"><thead><tr><th>Time</th><th>Source</th><th>Job</th><th>Status</th><th class="num">Records</th></tr></thead><tbody id="ujobs"></tbody></table></div>
+<div class="card s5"><h3>Token pricing for estimates</h3><p class="mut" style="font-size:13px;margin:0">Enter the per-token prices from Anthropic's current pricing page for the model you'll use. No prices are built in.</p>
+<div class="fgrid"><label>Input, $ per 1M tokens<input id="upin" inputmode="decimal" placeholder="Not set"></label><label>Output, $ per 1M tokens<input id="upout" inputmode="decimal" placeholder="Not set"></label></div></div>
+<div class="card s7"><h3>Claude usage log</h3><table class="stack"><thead><tr><th>Time</th><th>Feature</th><th>Company</th><th class="num">Tokens in</th><th class="num">Tokens out</th><th class="num">Est. cost</th></tr></thead><tbody id="uai"></tbody></table></div>
+<div class="card s5"><h3>Database usage</h3><div id="udb"></div><p class="mut" style="font-size:12px;margin:0">In-memory demo store. Planned: Supabase free tier, private repo (Track B).</p></div>
+<div class="card s6"><h3>Errors and failed jobs</h3><div id="uerr" style="display:flex;flex-direction:column;gap:8px;font-size:14px"></div></div>
+<div class="card s6"><h3>Cached research records</h3><div id="ucache" style="display:flex;flex-direction:column;gap:6px;font-size:14px"></div></div>
 </div>
 </section>
+
+<section class="view" id="v-cprof"><div id="cprof"></div></section>
 
 </main></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -357,8 +429,8 @@ intel:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',strategic:'<
 lab:'<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/>',
 outreach:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',pipeline:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',signals:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
 reports:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
-const NAV=[["overview","Overview"],["intel","Account Intelligence"],["strategic","Strategic Accounts"],["lab","Qualification Lab"],["people","Decision Makers"],["outreach","Outreach Studio"],["pipeline","Pipeline"],["signals","Market Signals"],["reports","Reports"],["§","Discovery Intelligence"],["discovery","Discovery Overview"],["dsearch","Merchant Discovery"],["sources","Research Sources"],["webres","Website Research"],["dsignals","Signal Feed"],["airesearch","AI Research Engine"],["qualify","Qualification Model"],["usage","Cost & Usage"],["§","System"],["settings","Settings"]];
-Object.assign(ICON,{discovery:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',dsearch:'<circle cx="10" cy="10" r="6"/><path d="m20 20-5.5-5.5M7.5 10h5M10 7.5v5"/>',sources:'<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>',webres:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',dsignals:'<path d="M4 18a8 8 0 0 1 16 0"/><path d="M8 18a4 4 0 0 1 8 0"/><circle cx="12" cy="18" r="1"/>',airesearch:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/>',qualify:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/>',usage:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'});
+const NAV=[["overview","Overview"],["intel","Account Intelligence"],["strategic","Strategic Accounts"],["lab","Qualification Lab"],["people","Decision Makers"],["outreach","Outreach Studio"],["pipeline","Pipeline"],["signals","Market Signals"],["reports","Reports"],["§","Intelligence Hub"],["discovery","Hub Overview"],["dsearch","Discovery Engine"],["webres","Web Intelligence"],["airesearch","AI Research Agent"],["dmf","Decision Maker Finder"],["qualify","Whale Scoring"],["sfh","Salesforce Handoff"],["dsignals","Signal Feed"],["sources","Source Connectors"],["usage","Developer Mode"],["§","System"],["settings","Settings"]];
+Object.assign(ICON,{discovery:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',dsearch:'<circle cx="10" cy="10" r="6"/><path d="m20 20-5.5-5.5M7.5 10h5M10 7.5v5"/>',sources:'<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>',webres:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',dsignals:'<path d="M4 18a8 8 0 0 1 16 0"/><path d="M8 18a4 4 0 0 1 8 0"/><circle cx="12" cy="18" r="1"/>',airesearch:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/>',qualify:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/>',usage:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',dmf:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5 1"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="m19.5 18.5 2 2"/>',sfh:'<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/>'});
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -417,9 +489,11 @@ const M=[
 const SIG=[["2026-12-02","exp","Northwind Outfitters confirms an EU warehouse for Q1",0],["2026-11-29","pay","Atlas Freight Exchange starts a review of its settlement provider",4],["2026-11-26","cry","Lumen Gaming Network adds a second stablecoin option in a pilot",1],["2026-11-20","ind","Hospitality groups push back on card-fee increases",2],["2026-11-15","pay","Verdant Supplements migrates its subscription billing platform",3],["2026-11-08","cry","Kiri Luxury Resale's partner platform expands crypto checkout",5],["2026-10-21","exp","Atlas Freight Exchange opens a Monterrey hub",4],["2026-09-30","ind","Cross-border B2B payment volumes rise across North America",-1]];
 const SIGT={exp:["Expansion",'<path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/>'],pay:["Payment change",'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>'],cry:["Crypto adoption",'<circle cx="12" cy="12" r="8"/><path d="M10 8h3a2 2 0 0 1 0 4h-3h3.5a2 2 0 0 1 0 4H10V8zM11 6v2M11 16v2"/>'],ind:["Industry",'<path d="M4 19h16M6 16V9M11 16V5M16 16v-5"/>']};
 const ACT=[["2026-12-01","research"],["2026-11-30","research"],["2026-11-27","research"],["2026-11-22","research"],["2026-11-19","research"],["2026-11-16","research"],["2026-11-10","research"],["2026-10-28","research"],["2026-11-28","await"],["2026-11-25","approved"],["2026-11-12","approved"],["2026-11-20","response"],["2026-11-29","meeting"],["2026-12-03","research"]];
-const W=DIMS.map(d=>d[1]),TODAY=new Date(2026,11,4);
+const W=DIMS.map(d=>d[1]),ANCHOR=new Date(2026,11,4),NOW=new Date(),TODAY=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()),OFF=Math.max(0,Math.round((TODAY-ANCHOR)/864e5));
 const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const within=(s,days)=>(TODAY-dt(s))/864e5<=days;
+const fmtD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,shiftD=s=>{const d=dt(s.slice(0,10));d.setDate(d.getDate()+OFF);return fmtD(d)},TD=fmtD(TODAY);
+SIG.forEach(x=>x[0]=shiftD(x[0]));ACT.forEach(x=>x[0]=shiftD(x[0]));M.forEach(m=>m.hist.forEach(x=>x[0]=shiftD(x[0])));
 M.forEach((m,i)=>{m.i=i;m.score=Math.round(m.sc.reduce((t,[v],k)=>t+v/5*W[k],0));
  const low=[0,3,6].some(k=>m.sc[k][1]==="L");m.tier=m.dq?"DQ":m.score>=75&&!low?"A":m.score>=55?"B":"C";
  const c=m.sc.map(x=>x[1]);m.conf=c.filter(x=>x==="L").length>=2?"L":c.filter(x=>x==="H").length>=3?"H":"M";
@@ -499,10 +573,10 @@ function profile(i){const m=M[i];if(!m)return;
  <label class="lbl" for="note">Add a research note</label><textarea id="note" placeholder="What did you verify, and from which source?"></textarea><div><button class="btn sec" id="addn">Add note</button></div></div>
  </div></div>`;
  $('stg').onchange=e=>setStage(m,+e.target.value,'pmsg',()=>profile(i));
- $('addn').onclick=()=>{const v=$('note').value.trim();if(!v)return;m.notes.push(["2026-12-04",v]);profile(i);};
- if(can)$('appr').onclick=()=>{m.approved=true;m.justApproved=true;m.hist.push(["2026-12-04","Outreach approved (simulated)"]);profile(i);};}
+ $('addn').onclick=()=>{const v=$('note').value.trim();if(!v)return;m.notes.push([TD,v]);profile(i);};
+ if(can)$('appr').onclick=()=>{m.approved=true;m.justApproved=true;m.hist.push([TD,"Outreach approved (simulated)"]);profile(i);};}
 function setStage(m,k,msgId,re){if(k>=4&&!m.approved){$(msgId).textContent=`${m.n} needs an approved outreach before it can move to ${STAGES[k]}.`;re();return;}
- if(k>=2&&m.tier==="DQ")return;m.st=k;m.hist.push(["2026-12-04","Stage changed to "+STAGES[k]]);re();$(msgId).textContent="";}
+ if(k>=2&&m.tier==="DQ")return;m.st=k;m.hist.push([TD,"Stage changed to "+STAGES[k]]);re();$(msgId).textContent="";}
 
 function lab(){document.querySelector('#sc tbody').innerHTML=DIMS.map(d=>`<tr><td><b>${d[0]}</b></td><td class="num">${d[1]}%</td><td>${d[2]}</td><td>${d[3]}</td><td>${d[4]}</td></tr>`).join('');
  $('heat').innerHTML=`<thead><tr><th>Merchant</th>${SH.map(s=>`<th class="num">${s}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>${[...M].sort((a,b)=>b.score-a.score).map(m=>`<tr class="click" data-m="${m.i}"><td style="white-space:nowrap"><b>${esc(m.n)}</b></td>${m.sc.map(([v,c])=>`<td class="num"><span style="display:inline-block;min-width:34px;padding:3px 6px;border-radius:5px;background:rgba(32,201,151,${v*.09});${c==="L"?"outline:1px dashed var(--red)":""}">${v}</span></td>`).join('')}<td class="num"><b>${m.score}</b></td></tr>`).join('')}</tbody>`;}
@@ -540,28 +614,33 @@ document.addEventListener('keydown',e=>{if(e.key==="Enter"){const r=e.target.clo
 const side=$('side'),scrim=$('scrim');
 const drawer=o=>{side.classList.toggle('open',o);scrim.hidden=!o;$('menu').setAttribute('aria-expanded',o);};
 $('menu').onclick=()=>drawer(true);scrim.onclick=()=>drawer(false);
-/* ===== DISCOVERY INTELLIGENCE (Phase 2 UI, demonstration data only) ===== */
+/* ===== MERCHANT INTELLIGENCE HUB (discovery layer) · prototype, demonstration data only ===== */
 const DWD=[["tx","Transaction potential",25],["infra","Payment infrastructure compatibility",20],["crypto","Crypto readiness",15],["legit","Business legitimacy",15],["dm","Decision-maker accessibility",10],["sig","Expansion / payment-change signals",10],["contact","Contactability",5]];
 let WT=DWD.map(d=>d[2]),WDRAFT=[...WT];
 const N=null;
+const TL={A:"Strategic whale",B:"Potential whale",C:"Nurture",Insufficient:"Insufficient information",Disqualified:"Disqualified"};
+const ROLES=["Founder","CEO","CFO","COO","Chief Payments Officer","Head of Payments","Head of Treasury","VP Finance","Payment Operations Director"];
+const CRIT=Object.fromEntries(DWD.map(([k],i)=>[k,["Monthly processing range well above Kaskade's floor, backed by filings or the merchant's own statement","A processor or checkout stack Kaskade can integrate with or sit beside","Accepts, pilots or has publicly explored crypto or stablecoin payments","Registered entity, verifiable leadership, clean sanctions screening","A named payments owner with a warm introduction path","Dated expansion, funding or payment-change signals in the last 12 months","A public business channel or a known introduction route"][i]]));
+const MISS={tx:"Filed revenue, order volume or the merchant's own statement",infra:"Checkout inspection or a published processor relationship",crypto:"A public statement or a crypto checkout option",legit:"Registry record and sanctions screening",dm:"A named payments owner from a public source or a Sales Navigator check",sig:"A dated announcement in the last 12 months",contact:"A public business contact channel or a warm introduction path"};
+const PHR={tx:"meaningful processing potential",infra:"a payment stack Kaskade can work with",crypto:"crypto or stablecoin readiness",legit:"a registered, verifiable business",dm:"an identifiable payments decision-maker",sig:"recent expansion or payment-change signals",contact:"a reachable business channel"};
 const DC=[
-{id:1,name:"Halcyon Travel Group Ltd",domain:"halcyon-travel.example",ind:"Travel",ctry:"United Kingdom",model:"Marketplace",mcc:"4722 Travel agencies",kw:["cross-border","multi-currency","alternative payment rails"],src:"UK Companies House",found:"2026-12-03",status:"ai",dup:N,gate:"pass",e:{tx:[4,"M"],infra:[4,"M"],crypto:[3,"M"],legit:[5,"H"],dm:[3,"M"],sig:[4,"M"],contact:[4,"M"]}},
-{id:2,name:"Brightline Esports",domain:"brightline-esports.example",ind:"Gaming",ctry:"United States",model:"Digital goods",mcc:"5816 Digital games",kw:["stablecoin","in-game purchases"],src:"Wikidata",found:"2026-12-03",status:"new",dup:N,gate:"pass",e:{tx:[N,"L"],infra:[3,"M"],crypto:[5,"H"],legit:[4,"M"],dm:[N,"L"],sig:[3,"M"],contact:[3,"M"]}},
-{id:3,name:"Northwind Outfitters Inc.",domain:"northwind-outfitters.example",ind:"Retail e-commerce",ctry:"United States",model:"B2C e-commerce",mcc:"5651 Family clothing",kw:["EU expansion","alternative payments"],src:"GDELT news",found:"2026-12-02",status:"new",dup:0,gate:"pass",e:{tx:[4,"H"],infra:[4,"M"],crypto:[4,"M"],legit:[5,"H"],dm:[4,"M"],sig:[5,"H"],contact:[4,"M"]}},
-{id:4,name:"Cobalt Parts Supply Ltd",domain:"cobalt-parts.example",ind:"B2B wholesale",ctry:"United Kingdom",model:"B2B wholesale",mcc:"5085 Industrial supplies",kw:["invoice payments","cross-border"],src:"UK Companies House",found:"2026-12-01",status:"saved",dup:N,gate:"pass",e:{tx:[3,"M"],infra:[3,"M"],crypto:[1,"M"],legit:[5,"H"],dm:[2,"L"],sig:[2,"M"],contact:[3,"M"]}},
-{id:5,name:"Verve Fitness Clubs Inc.",domain:"verve-fitness.example",ind:"Fitness & subscriptions",ctry:"United States",model:"Subscription",mcc:"7997 Clubs and memberships",kw:["recurring billing","payment processor review"],src:"SEC EDGAR",found:"2026-11-30",status:"researched",dup:N,gate:"pass",e:{tx:[5,"H"],infra:[4,"H"],crypto:[2,"M"],legit:[5,"H"],dm:[4,"M"],sig:[4,"M"],contact:[4,"M"]}},
-{id:6,name:"Sakura Lane Cosmetics",domain:"sakura-lane.example",ind:"Retail e-commerce",ctry:"Japan",model:"B2C e-commerce",mcc:"5977 Cosmetics",kw:["cross-border","multi-currency"],src:"Wikidata",found:"2026-11-29",status:"new",dup:N,gate:"pending",e:{tx:[N,"L"],infra:[3,"M"],crypto:[N,"L"],legit:[4,"M"],dm:[N,"L"],sig:[3,"M"],contact:[2,"L"]}},
-{id:7,name:"Andes Coffee Exporters",domain:"andes-coffee.example",ind:"B2B wholesale",ctry:"Colombia",model:"B2B wholesale",mcc:"5149 Groceries, wholesale",kw:["stablecoin","cross-border","USD settlement"],src:"GDELT news",found:"2026-11-28",status:"saved",dup:N,gate:"pending",e:{tx:[3,"L"],infra:[2,"M"],crypto:[4,"M"],legit:[4,"M"],dm:[3,"M"],sig:[4,"M"],contact:[3,"M"]}},
-{id:8,name:"Orion Ticketing Ltd",domain:"orion-tickets.example",ind:"Events",ctry:"Multiple",model:"Marketplace",mcc:"7922 Ticket agencies",kw:["event payments"],src:"Public website",found:"2026-11-27",status:"new",dup:7,gate:"fail",e:{tx:[4,"M"],infra:[3,"M"],crypto:[3,"M"],legit:[2,"M"],dm:[3,"M"],sig:[3,"M"],contact:[3,"M"]}},
-{id:9,name:"Pelican Freight Partners Inc.",domain:"pelican-freight.example",ind:"Logistics",ctry:"United States",model:"B2B marketplace",mcc:"4214 Freight carriers",kw:["cross-border","faster settlement"],src:"SEC EDGAR",found:"2026-11-26",status:"saved",dup:N,gate:"pass",e:{tx:[4,"H"],infra:[3,"M"],crypto:[2,"M"],legit:[5,"H"],dm:[2,"L"],sig:[4,"M"],contact:[3,"M"]}}];
-DC.forEach(c=>{c.notes=[];c.gloria=false;c.ov=null;});
-const TS=(d,t)=>`${d} ${t} PHT`;
+{id:1,name:"Halcyon Travel Group Ltd",domain:"halcyon-travel.example",ind:"Travel",ctry:"United Kingdom",hq:"Manchester, UK",ops:"UK, EU",size:"201–500 employees",sizeSrc:"Company website, careers page",cry:"Not documented",model:"Marketplace",mcc:"4722 Travel agencies",kw:["cross-border","multi-currency","alternative payment rails"],src:"UK Companies House",found:"2026-12-03",status:"ai",dup:N,gate:"pass",e:{tx:[4,"M"],infra:[4,"M"],crypto:[3,"M"],legit:[5,"H"],dm:[3,"M"],sig:[4,"M"],contact:[4,"M"]}},
+{id:2,name:"Brightline Esports",domain:"brightline-esports.example",ind:"Gaming",ctry:"United States",hq:"Austin, US",ops:"US, LATAM",size:"Unknown",sizeSrc:"",cry:"Documented",model:"Digital goods",mcc:"5816 Digital games",kw:["stablecoin","in-game purchases","cross-border"],src:"Wikidata",found:"2026-12-03",status:"new",dup:N,gate:"pass",e:{tx:[N,"L"],infra:[3,"M"],crypto:[5,"H"],legit:[4,"M"],dm:[N,"L"],sig:[3,"M"],contact:[3,"M"]}},
+{id:3,name:"Northwind Outfitters Inc.",domain:"northwind-outfitters.example",ind:"Retail e-commerce",ctry:"United States",hq:"Portland, US",ops:"US, Canada",size:"1,001–5,000 employees",sizeSrc:"Company website",cry:"Not documented",model:"B2C e-commerce",mcc:"5651 Family clothing",kw:["EU expansion","alternative payments"],src:"GDELT news",found:"2026-12-02",status:"new",dup:0,gate:"pass",e:{tx:[4,"H"],infra:[4,"M"],crypto:[4,"M"],legit:[5,"H"],dm:[4,"M"],sig:[5,"H"],contact:[4,"M"]}},
+{id:4,name:"Cobalt Parts Supply Ltd",domain:"cobalt-parts.example",ind:"B2B wholesale",ctry:"United Kingdom",hq:"Birmingham, UK",ops:"UK, Ireland",size:"51–200 employees",sizeSrc:"Companies House accounts category",cry:"Not documented",model:"B2B wholesale",mcc:"5085 Industrial supplies",kw:["invoice payments","cross-border"],src:"UK Companies House",found:"2026-12-01",status:"saved",dup:N,gate:"pass",e:{tx:[3,"M"],infra:[3,"M"],crypto:[1,"M"],legit:[5,"H"],dm:[2,"L"],sig:[2,"M"],contact:[3,"M"]}},
+{id:5,name:"Verve Fitness Clubs Inc.",domain:"verve-fitness.example",ind:"Fitness & subscriptions",ctry:"United States",hq:"Denver, US",ops:"US (22 states)",size:"5,001–10,000 employees",sizeSrc:"SEC EDGAR 10-K, human capital section",cry:"Not documented",model:"Subscription",mcc:"7997 Clubs and memberships",kw:["recurring billing","payment processor review"],src:"SEC EDGAR",found:"2026-11-30",status:"researched",dup:N,gate:"pass",e:{tx:[5,"H"],infra:[4,"H"],crypto:[2,"M"],legit:[5,"H"],dm:[4,"M"],sig:[4,"M"],contact:[4,"M"]}},
+{id:6,name:"Sakura Lane Cosmetics",domain:"sakura-lane.example",ind:"Retail e-commerce",ctry:"Japan",hq:"Osaka, Japan",ops:"Japan, US storefront",size:"Unknown",sizeSrc:"",cry:"Unknown",model:"B2C e-commerce",mcc:"5977 Cosmetics",kw:["cross-border","multi-currency"],src:"Wikidata",found:"2026-11-29",status:"new",dup:N,gate:"pending",e:{tx:[N,"L"],infra:[3,"M"],crypto:[N,"L"],legit:[4,"M"],dm:[N,"L"],sig:[3,"M"],contact:[2,"L"]}},
+{id:7,name:"Andes Coffee Exporters",domain:"andes-coffee.example",ind:"B2B wholesale",ctry:"Colombia",hq:"Medellín, Colombia",ops:"Colombia, US",size:"51–200 employees",sizeSrc:"Company website",cry:"Unknown",model:"B2B wholesale",mcc:"5149 Groceries, wholesale",kw:["stablecoin","cross-border","USD settlement"],src:"GDELT news",found:"2026-11-28",status:"saved",dup:N,gate:"pending",e:{tx:[3,"L"],infra:[2,"M"],crypto:[4,"M"],legit:[4,"M"],dm:[3,"M"],sig:[4,"M"],contact:[3,"M"]}},
+{id:8,name:"Orion Ticketing Ltd",domain:"orion-tickets.example",ind:"Events",ctry:"Multiple",hq:"London, UK",ops:"Multiple, incl. a restricted market",size:"201–500 employees",sizeSrc:"Company website",cry:"Unknown",model:"Marketplace",mcc:"7922 Ticket agencies",kw:["event payments"],src:"Public website",found:"2026-11-27",status:"new",dup:7,gate:"fail",e:{tx:[4,"M"],infra:[3,"M"],crypto:[3,"M"],legit:[2,"M"],dm:[3,"M"],sig:[3,"M"],contact:[3,"M"]}},
+{id:9,name:"Pelican Freight Partners Inc.",domain:"pelican-freight.example",ind:"Logistics",ctry:"United States",hq:"Houston, US",ops:"US, Mexico",size:"1,001–5,000 employees",sizeSrc:"SEC EDGAR 10-K",cry:"Not documented",model:"B2B marketplace",mcc:"4214 Freight carriers",kw:["cross-border","faster settlement"],src:"SEC EDGAR",found:"2026-11-26",status:"saved",dup:N,gate:"pass",e:{tx:[4,"H"],infra:[3,"M"],crypto:[2,"M"],legit:[5,"H"],dm:[2,"L"],sig:[4,"M"],contact:[3,"M"]}}];
+DC.forEach(c=>{c.found=shiftD(c.found);c.notes=[];c.gloria=false;c.ov=null;c.ovh=[];c.adj=[];});
+const TS=(d,t)=>`${shiftD(d)} ${t} PHT`;
 const REPORT={1:[["Business overview","Online travel agency selling package holidays and supplier-direct hotel bookings.","F","Company website, About page · retrieved "+TS("2026-12-02","09:14")],
 ["Industry classification","Travel agencies and tour operators (registry SIC 79110; MCC 4722).","F","UK Companies House filing history · retrieved "+TS("2026-12-02","09:10")],
 ["Geographic footprint","UK-registered and selling to UK and EU customers.","F","Registered office record and website footer"],
 ["Business model","Marketplace that collects from travellers and pays out to suppliers, likely in EUR.","I","Inferred from supplier-terms page wording"],
 ["Payment infrastructure clues","Checkout lists card, PayPal and bank transfer. A checkout script from a mainstream gateway was detected.","F","Checkout page technology observation · "+TS("2026-12-02","09:16")],
-["Crypto readiness indicators","No crypto option today. A November press release mentions exploring alternative payment rails.","I","Press release · published 2026-11-18"],
+["Crypto readiness indicators","No crypto option today. A press release mentions exploring alternative payment rails.","I","Press release · published "+shiftD("2026-11-18")],
 ["Estimated transaction potential","Unknown. No filed revenue figure is available yet, so no estimate is made.","U","Latest accounts not yet filed"],
 ["Potential Kaskade use case","Faster multi-currency supplier payouts and lower FX cost.","I","From the business model inference above"],
 ["Decision-maker roles to research","Head of Payments, CFO, Treasury lead. Roles only: no names or contact details are collected.","I","Typical structure for the sector"],
@@ -577,133 +656,316 @@ const REPORT={1:[["Business overview","Online travel agency selling package holi
 ["Potential Kaskade use case","Lower processing cost at the 2027 processor renewal.","I","From the contract-renewal fact"],
 ["Decision-maker roles to research","CFO, VP Treasury.","I","Roles named in the filing's officer list"],
 ["Potential objections","Low crypto appetite; strong incumbent relationship.","I","No crypto signals; long processor contract"],
-["Recommended next action","Promote to Strategic Accounts as Tier A and time outreach ahead of the 2027 renewal.","I","Engine recommendation"]]};
+["Recommended next action","Promote to Strategic Accounts as a strategic whale and time outreach ahead of the 2027 renewal.","I","Engine recommendation"]]};
 const DSIG=[["2026-12-02",3,"International expansion","Northwind confirms an EU fulfilment centre opening in Q1.","https://news.northwind-outfitters.example/eu-centre","New EUR flows; a fit for cross-border settlement","Verified"],
 ["2026-12-01",1,"Payment infrastructure change","Halcyon says it is exploring alternative payment rails for supplier payouts.","https://halcyon-travel.example/press/payout-rails","Directly matches Kaskade's payout use case","Verified"],
-["2026-11-29",2,"Crypto payment adoption","Brightline pilots stablecoin top-ups for in-game wallets.","https://brightline-esports.example/blog/stablecoin-pilot","Proven crypto appetite","Unverified"],
+["2026-11-29",2,"Crypto payment adoption","Brightline pilots stablecoin top-ups for in-game wallets.","https://brightline-esports.example/blog/stablecoin-pilot","Proven crypto appetite","Verified"],
 ["2026-11-27",7,"New market launch","Andes Coffee Exporters opens a US buyer desk with USD settlement.","https://news-source.example/andes-us-desk","Cross-border USD settlement need","Unverified"],
 ["2026-11-24",5,"Payment infrastructure change","Verve's 10-K notes its processor contract renews in 2027.","https://sec-filing.example/verve-10k","Timed window to displace the incumbent","Verified"],
 ["2026-11-20",9,"Funding","Pelican Freight Partners announces a growth financing round.","https://pelican-freight.example/news/financing","Budget for payment modernisation","Verified"],
 ["2026-11-15",4,"Acquisitions and partnerships","Cobalt Parts acquires an Irish distributor.","https://news-source.example/cobalt-acquisition","Adds EUR invoicing","Unverified"],
-["2026-11-08",6,"New business initiative","Sakura Lane launches a cross-border storefront for US buyers.","https://sakura-lane.example/news/global-store","Eligibility pending for Japan","Unverified"]];
-const SRC=[["SEC EDGAR","Free","Adapter planned · Phase 3","None; a declared User-Agent with contact email is required","Max 10 requests/sec (SEC fair-access policy)","US public filings. Reuse is generally allowed; filings can contain third-party material.",18,500],
-["UK Companies House API","Free","Adapter planned · Phase 3","API key, server-side env var","600 requests per 5 minutes","Open Government Licence. Officer data is personal data under UK GDPR, so store only what's needed.",42,1000],
-["Wikidata SPARQL","Free","Adapter planned · Phase 4","None; descriptive User-Agent required","60-second query timeout, plus our cap of 1 query every 2 seconds","CC0 data. Coverage of private merchants is patchy.",9,300],
-["GDELT news","Free","Adapter planned · Phase 4","None","No published SLA. Our cap: 1 request every 5 seconds","Event metadata is open with attribution. Linked articles belong to their publishers: store links and our own summaries only.",26,400],
-["Public merchant websites","Free","Adapter planned · Phase 4","None. No logins, CAPTCHAs or paywalls","Our cap: 1 request per 10 seconds per domain; robots.txt honoured","Each site's terms apply. No LinkedIn scraping. No private contact harvesting.",31,200],
-["OpenCorporates (example of other approved source)","Restricted","Not enabled","API key","Plan-based","Commercial reuse needs a paid licence. Enable only with an approved licence.",0,0],
-["Claude API","Paid","Simulated in prototype","API key, server-side env var","Our daily cap: 25 research runs","Runs only on user-selected records. Prompts include cited evidence only.",6,25]];
-let aiUsed=6,aiSel=1,dsf2="all";
-const SAVEDDEF=[{n:"UK cross-border marketplaces",q:{ctry:"United Kingdom",kw:"cross-border"}},{n:"Stablecoin-curious digital goods",q:{kw:"stablecoin"}}];
+["2026-11-08",6,"New business initiative","Sakura Lane launches a cross-border storefront for US buyers.","https://sakura-lane.example/news/global-store","Eligibility pending for Japan","Unverified"],
+["2026-08-30",9,"International expansion","Pelican Freight Partners opens a Monterrey terminal.","https://pelican-freight.example/news/monterrey","US–Mexico settlement flows","Verified"]];
+DSIG.forEach(s=>s[0]=shiftD(s[0]));
+const SIGSHORT={"International expansion":"Expansion","New market launch":"New market","Acquisitions and partnerships":"Partnerships","Funding":"Funding","Payment infrastructure change":"Payment change","Crypto payment adoption":"Crypto","New business initiative":"Initiative"};
+const SIGICON={"International expansion":"exp","New market launch":"exp","Payment infrastructure change":"pay","Crypto payment adoption":"cry"};
+const sigIc=c=>SIGT[SIGICON[c]||"ind"][1];
+const SRC=[["SEC EDGAR","Free","Simulated · adapter Phase 3","None; a declared User-Agent with contact email is required","Max 10 requests/sec (SEC fair-access policy)","US public filings. Reuse is generally allowed; filings can contain third-party material.",18,500,"2026-12-04 16:10",212,0],
+["UK Companies House API","Free","Simulated · adapter Phase 3","API key in a server-side env var","600 requests per 5 minutes","Open Government Licence. Officer data is personal data under UK GDPR, so store only what's needed.",42,1000,"2026-12-04 15:48",388,1],
+["Wikidata SPARQL","Free","Simulated · adapter Phase 4","None; descriptive User-Agent required","60-second query timeout, plus our cap of 1 query every 2 seconds","CC0. Coverage of private merchants is patchy.",9,300,"2026-12-04 11:02",64,1],
+["GDELT news","Free","Simulated · adapter Phase 4","None","No published SLA; our cap of 1 request every 5 seconds","Event metadata is open with attribution. Articles belong to their publishers: store links and our own summaries only.",26,400,"2026-12-04 16:21",143,0],
+["Public company websites","Free","Simulated · adapter Phase 4","None. No logins, CAPTCHAs or paywalls","Our cap: 1 request per 10 seconds per domain; robots.txt honoured","Each site's terms apply. No LinkedIn. No private contact harvesting.",31,200,"2026-12-04 16:52",57,0],
+["OpenCorporates (example of another approved source)","Restricted","Disabled · needs licence","API key","Plan-based","Commercial reuse needs a paid licence. Enable only once one is approved.",0,0,"Never",0,0],
+["Claude API","Paid","Simulated · needs key and approval","API key in a server-side env var","Our cap: 25 runs per day","Runs only on records you select. Prompts include cached, cited evidence only.",0,25,"—",0,0]];
+SRC.forEach(s=>{if(/^\d{4}-/.test(s[8]))s[8]=shiftD(s[8].slice(0,10))+s[8].slice(10);});
+const nowT=()=>{const d=new Date();return fmtD(d)+" "+String(d.getHours()).padStart(2,'0')+":"+String(d.getMinutes()).padStart(2,'0');};
+const HIST=[...DC.map(c=>({d:c.found,a:`Discovered via ${c.src}`,id:c.id})),{d:shiftD("2026-12-02")+" 09:16",a:"Website investigated (6 findings)",id:1},{d:shiftD("2026-11-30")+" 14:02",a:"AI research summary generated",id:5}].sort((a,b)=>b.d.localeCompare(a.d));
+const hlog=(id,a)=>HIST.unshift({d:nowT(),a,id});
+const AIU=[[1,"AI research",3420,690],[5,"AI research",4100,720],[5,"Merchant briefing",2380,460],[2,"Assistant command",2700,610],[9,"Assistant command",2100,520],[4,"AI research",3010,640]].map(([id,f,a,b],i)=>({d:TD+" 0"+(9+i%1)+":"+(10+i*7),f,id,tin:a,tout:b,cache:false}));
+AIU.push({d:TD+" 13:40",f:"AI research",id:5,tin:0,tout:0,cache:true},{d:TD+" 15:05",f:"Assistant command",id:1,tin:0,tout:0,cache:true});
+const JOBS=[[TD+" 16:21","GDELT news","Payment-change news · US, UK","Completed",14],[TD+" 15:48","UK Companies House API","Travel and wholesale companies · UK","Completed",22],[TD+" 11:02","Wikidata SPARQL","Gaming companies with crypto properties","Failed",0],[shiftD("2026-12-03")+" 17:30","SEC EDGAR","Subscription businesses · 10-K filers","Completed",9],[shiftD("2026-12-03")+" 10:12","Public company websites","Halcyon Travel · 6-page budget","Completed",6]];
+const ERRS=[[TD+" 16:21","GDELT news","Throttled: our 5-second cap delayed 3 requests"],[TD+" 15:02","Public company websites","Skipped /account on halcyon-travel.example: disallowed by robots.txt"],[TD+" 11:47","UK Companies House API","HTTP 404 for a dissolved company number; record marked stale"],[TD+" 11:02","Wikidata SPARQL","Job failed: query hit the 60-second timeout. Narrow the scope and retry"]];
+let aiSel=1,dsf2="all",qSel=1,PRICE={in:N,out:N};
+try{const p=JSON.parse(localStorage.getItem('kx-price')||'null');if(p)PRICE=p;}catch(e){}
+const runsToday=()=>AIU.filter(x=>!x.cache&&x.d.startsWith(TD)).length;
+const estCost=(a,b)=>PRICE.in!=null&&PRICE.out!=null?(a*PRICE.in+b*PRICE.out)/1e6:N;
+const fmtCost=v=>v==null?"—":"$"+v.toFixed(v<1?4:2);
+function charge(f,id,tin,tout){if(runsToday()>=25)return false;AIU.unshift({d:nowT(),f,id,tin,tout,cache:false});return true;}
+const SAVEDDEF=[{n:"UK cross-border marketplaces",q:{ctry:"United Kingdom",kw:"cross-border"}},{n:"Documented crypto adoption",q:{cry:"Documented"}}];
 let SAVED=SAVEDDEF;try{const s=JSON.parse(localStorage.getItem('kx-saved')||'null');if(Array.isArray(s))SAVED=s;}catch(e){}
 const persist=()=>{try{localStorage.setItem('kx-saved',JSON.stringify(SAVED));}catch(e){}};
-const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,3200);};
+const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,3400);};
+const DMK={5:[{role:"CFO",name:"Elena Brooks",title:"Chief Financial Officer",url:N,src:"SEC EDGAR 10-K officer list (fictional filing)",srcUrl:"https://sec-filing.example/verve-10k",verified:shiftD("2026-11-30"),conf:"H",method:"Public source"},{role:"Head of Treasury",name:N,title:"VP Treasury (role named in filing, no name given)",url:N,src:"SEC EDGAR 10-K",srcUrl:"https://sec-filing.example/verve-10k",verified:shiftD("2026-11-30"),conf:"M",method:"Public source"}],
+1:[{role:"Founder",name:"Oliver Grant",title:"Founder and Director",url:N,src:"UK Companies House officer record (fictional)",srcUrl:"https://companies-registry.example/halcyon/officers",verified:shiftD("2026-12-02"),conf:"H",method:"Public source"}],
+9:[{role:"CEO",name:"Ramon Ortiz",title:"Chief Executive Officer",url:N,src:"SEC EDGAR 10-K signatures (fictional)",srcUrl:"https://sec-filing.example/pelican-10k",verified:shiftD("2026-11-26"),conf:"H",method:"Public source"}]};
+const BRIEFS=[];
 const dqual=c=>{if(c.gate==="fail")return{pts:N,cov:0,t:"Disqualified"};let pts=0,ev=0;DWD.forEach(([k],i)=>{const v=c.e[k][0];if(v!=null){pts+=v/5*WT[i];ev+=WT[i];}});pts=Math.round(pts);
  let t=ev<60?"Insufficient":pts>=75?"A":pts>=55?"B":"C";if(c.ov)t=c.ov.t;return{pts,cov:ev,t};};
-const dTier=t=>t==="Insufficient"?'<span class="tier tC">Insufficient info</span>':t==="Disqualified"?'<span class="tier tDQ">Disqualified</span>':tierB(t);
-const SLAB={new:"New",saved:"Research queue",ai:"AI queue",researched:"Researched",promoted:"In Strategic Accounts",merged:"Merged"};
+const dTier=(t,long)=>t==="Insufficient"?'<span class="tier tC">Insufficient info</span>':t==="Disqualified"?'<span class="tier tDQ">Disqualified</span>':tierB(t)+(long?` <span class="mut" style="font-size:12px;white-space:nowrap">${TL[t]}</span>`:"");
+const KT=k=>`<span class="dtag d${k}">${{F:"Verified fact",I:"Inference",H:"Hypothesis",U:"Unknown"}[k]}</span>`;
+const SLAB={new:"New",saved:"Research queue",ai:"AI queue",researched:"Researched",promoted:"In Strategic CRM",merged:"Merged"};
 const liveDC=()=>DC.filter(c=>c.status!=="merged");
+const byId=id=>DC.find(x=>x.id===id);
+const sigsOf=id=>DSIG.filter(s=>s[1]===id);
+const hasExp=c=>sigsOf(c.id).some(s=>s[2]==="International expansion"||s[2]==="New market launch");
+const hasAnn=c=>sigsOf(c.id).some(s=>within(s[0],90));
+const repOf=c=>c.report||REPORT[c.id];
+const repF=(c,l)=>(repOf(c)||[]).find(r=>r[0]===l);
+const slug=c=>c.domain.split('.')[0];
+const srcUrl=c=>c.src==="SEC EDGAR"?`https://sec-filing.example/${slug(c)}`:c.src==="UK Companies House"?`https://companies-registry.example/${slug(c)}`:`https://${c.domain}`;
+const norm=s=>s.toLowerCase().replace(/\b(inc|ltd|llc|plc|limited|corp|co)\b\.?/g,"").replace(/[^a-z0-9]/g,"");
+const crmMatch=c=>M.findIndex(m=>norm(m.n)===norm(c.name));
 const crmPrep=m=>{m.score=Math.round(m.sc.reduce((t,[v],k)=>t+v/5*W[k],0));const low=[0,3,6].some(k=>m.sc[k][1]==="L");m.tier=m.dq?"DQ":m.score>=75&&!low?"A":m.score>=55?"B":"C";const c=m.sc.map(x=>x[1]);m.conf=c.filter(x=>x==="L").length>=2?"L":c.filter(x=>x==="H").length>=3?"H":"M";m.notes=m.notes||[];};
+const missingOf=c=>{const L=DWD.filter(([k])=>c.e[k][0]==null||c.e[k][1]==="L").map(([k,l])=>[l,MISS[k]]);if(c.gate==="pending")L.push(["Eligibility","Kaskade's supported-country list (pending Max)"]);(repOf(c)||[]).filter(r=>r[2]==="U").forEach(r=>L.push([r[0],r[1]]));return L;};
+const useCase=c=>repF(c,"Potential Kaskade use case")?.[1]||(c.kw.some(k=>/cross-border|USD|multi-currency/i.test(k))?"Cross-border settlement and FX savings.":c.kw.some(k=>/stablecoin/i.test(k))?"Stablecoin settlement.":"Unclear until payment research is done.");
+const hypo=c=>c.kw.some(k=>/stablecoin/i.test(k))?`${c.name} might pilot stablecoin settlement with Kaskade for one corridor.`:c.kw.some(k=>/cross-border|multi-currency/i.test(k))?`${c.name} might value faster multi-currency settlement over a lower headline rate.`:`${c.name} might respond to a processing-cost angle more than a crypto angle.`;
+const nextAct=c=>repF(c,"Recommended next action")?.[1]||(repOf(c)?"Run website research, then re-score.":"Investigate the public website, then run AI research.");
+
+function makeBrief(c){const q=dqual(c),s=[...sigsOf(c.id)].sort((a,b)=>b[0].localeCompare(a[0]))[0],miss=missingOf(c);
+ return{d:nowT(),lines:[["Snapshot",`${c.name}: ${c.ind}, HQ ${c.hq}, operating in ${c.ops}. ${TL[q.t]}${q.pts!=null?` at ${q.pts} points`:""}, with ${q.cov}% of the score weight evidenced.`,"F"],
+ ["Why Kaskade",useCase(c),"I"],
+ ["Latest signal",s?`${s[3]} (${s[0]}, ${s[6].toLowerCase()})`:"No signals on file.",s&&s[6]==="Verified"?"F":"U"],
+ ["Opening angle",hypo(c),"H"],
+ ["Still unknown",miss.length?miss.slice(0,4).map(m=>m[0]).join("; ")+".":"No major gaps.","U"],
+ ["Before the conversation",nextAct(c),"I"]]};}
+{const v=byId(5);v.brief=makeBrief(v);v.brief.d=shiftD("2026-12-03")+" 10:12";BRIEFS.push({id:5,d:v.brief.d});}
+const briefText=c=>`MERCHANT BRIEFING · ${c.name}\n(Prototype · fictional demonstration data)\n\n`+c.brief.lines.map(([k,v,t])=>`${k} [${{F:"Verified",I:"Inference",H:"Hypothesis",U:"Unknown"}[t]}]: ${v}`).join("\n");
+
+const ROAD=[["Discovery Engine","dsearch","Find companies across public sources.","Prototype ready · connectors need approval"],["Web Intelligence","webres","Investigate merchant websites and payment methods.","Prototype ready · crawler not built"],["AI Research Agent","airesearch","Summarize, analyze and qualify opportunities.","Simulated · needs Claude API key"],["Decision Maker Finder","dmf","Map executive roles and research contacts.","Prototype ready · manual Sales Navigator entry"],["Whale Scoring","qualify","Rank strategic merchant opportunities.","Configurable · criteria await Max"],["Salesforce Handoff","sfh","Promote verified prospects into the CRM.","CSV export ready · API needs Kaskade access"]];
 
 function dOverview(){const L=liveDC();
- $('dk1').textContent=L.length;$('dk1d').innerHTML=`<em>${L.filter(c=>within(c.found,7)).length}</em> this week · ${DC.filter(c=>c.dup!=null).length} duplicates flagged`;
- $('dk2').textContent=L.filter(c=>c.status==="saved").length;$('dk3').textContent=L.filter(c=>c.status==="ai").length;$('dk4').textContent=DC.filter(c=>c.status==="promoted").length;
- const sp=[1,0,2,1,3,0,1,2,4,1,2,3,2,2];$('dspark').innerHTML=sp.map((v,i)=>`<i class="${i===sp.length-1?"cur":""}" style="height:${v/4*100}%" title="${v} discovered"></i>`).join('');
- $('dsrcmini').innerHTML=SRC.slice(0,5).map(s=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${s[0]}</span><span class="cost c${s[1]}">${s[1]}</span></div>`).join('');
- $('dnew').innerHTML=[...L].sort((a,b)=>b.found.localeCompare(a.found)).slice(0,5).map(c=>`<tr class="click" data-ai="${c.id}" tabindex="0"><td><b>${esc(c.name)}</b>${c.dup!=null&&c.status!=="merged"?' <span class="dup" style="padding:1px 5px">Possible duplicate</span>':""}</td><td>${esc(c.ind)}</td><td>${esc(c.ctry)}</td><td>${esc(c.src)}</td><td>${SLAB[c.status]}</td></tr>`).join('');
- $('dsigmini').innerHTML=DSIG.slice(0,4).map(s=>{const c=DC.find(x=>x.id===s[1]);return `<div class="sig-i"><span class="sig-ic">${svg(SIGT.pay[1])}</span><div>${esc(s[3])}<small>${esc(c.name)} · ${s[2]} · ${s[0]} · ${s[6]}</small></div></div>`}).join('');
- const row=c=>`<div class="rc" style="padding:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${esc(c.name)}</b>${dTier(dqual(c).t)}</div><span class="meta">${esc(c.ind)} · ${esc(c.src)}</span></div>`;
- $('dqueue').innerHTML=L.filter(c=>c.status==="saved").map(row).join('')||'<span class="mut">Queue is empty.</span>';
- $('daiq').innerHTML=L.filter(c=>c.status==="ai").map(c=>row(c)+`<button class="btn sm sec" data-ai="${c.id}">Open in AI research</button>`).join('')||'<span class="mut">Nothing selected for AI.</span>';
- $('dbudget').textContent=`${aiUsed}/25 runs today`;
- $('dsaved').innerHTML=SAVED.map((s,i)=>`<button class="chip" data-sv="${i}" style="text-align:left">${esc(s.n)}</button>`).join('');
- $('dver').innerHTML=[...M.filter(m=>m.st>=2&&!m.dq).map(m=>[m.n,"CRM verified",m.i]),...DC.filter(c=>c.status==="researched").map(c=>[c.name,"Research verified",N])].slice(0,5).map(([n,l,i])=>`<div style="font-size:14px;display:flex;justify-content:space-between;gap:8px">${i!=null?`<a href="#m${i}" style="color:inherit">${esc(n)}</a>`:esc(n)}<span class="vtag">${l}</span></div>`).join('');}
+ $('dk1').textContent=L.filter(c=>within(c.found,14)).length;$('dk1d').innerHTML=`<em>${L.filter(c=>within(c.found,7)).length}</em> this week · ${DC.filter(c=>c.dup!=null&&c.status!=="merged").length} possible duplicates`;
+ $('dk2').textContent=L.filter(c=>dqual(c).t==="A").length+M.filter(m=>m.tier==="A").length;$('dk3').textContent=L.filter(c=>c.status==="ai").length;$('dk4').textContent=DC.filter(c=>c.status==="promoted").length;
+ const days=[...Array(14)].map((_,i)=>{const d=new Date(TODAY);d.setDate(d.getDate()-13+i);return fmtD(d)}),cnt=days.map(d=>HIST.filter(h=>h.d.startsWith(d)).length+AIU.filter(a=>a.d.startsWith(d)).length),mx=Math.max(1,...cnt);
+ $('dspark').innerHTML=cnt.map((v,i)=>`<i class="${i===13?"cur":""}" style="height:${v/mx*100}%" title="${days[i]}: ${v}"></i>`).join('');
+ $('dsrcmini').innerHTML=SRC.map(s=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${s[0].replace(/ \(.*\)/,"")}<small class="mut" style="display:block;font-size:12px">${s[2]}</small></span><span class="cost c${s[1]}">${s[1]}</span></div>`).join('');
+ $('dnew').innerHTML=[...L].sort((a,b)=>b.found.localeCompare(a.found)).slice(0,5).map(c=>`<tr class="click" data-ai="${c.id}" tabindex="0"><td><b>${esc(c.name)}</b>${c.dup!=null?' <span class="dup" style="padding:1px 5px">Possible duplicate</span>':""}</td><td>${esc(c.ind)}</td><td>${esc(c.hq)}</td><td>${esc(c.src)}</td><td>${SLAB[c.status]}</td></tr>`).join('');
+ $('dsigmini').innerHTML=[...DSIG].sort((a,b)=>(b[6]==="Verified")-(a[6]==="Verified")||b[0].localeCompare(a[0])).slice(0,4).map(s=>{const c=byId(s[1]);return `<div class="sig-i"><span class="sig-ic">${svg(sigIc(s[2]))}</span><div><a href="#c${c.id}" style="color:inherit">${esc(s[3])}</a><small>${esc(c.name)} · ${SIGSHORT[s[2]]} · ${s[0]} · ${s[6]}</small></div></div>`}).join('');
+ const strat=[...M.filter(m=>m.tier==="A"||m.tier==="B").map(m=>({n:m.n,t:m.tier,h:"#m"+m.i}))].slice(0,4);
+ $('dstrat').innerHTML=strat.map(s=>`<a href="${s.h}" style="display:flex;justify-content:space-between;gap:8px;color:inherit;text-decoration:none;font-size:14px"><span>${esc(s.n)}</span>${tierB(s.t)}</a>`).join('');
+ $('dver').innerHTML=[...M.filter(m=>m.st>=2&&!m.dq).map(m=>[m.n,"#m"+m.i]),...DC.filter(c=>c.status==="researched").map(c=>[c.name,"#c"+c.id])].slice(0,4).map(([n,h])=>`<a href="${h}" style="font-size:13px;color:var(--mut)">${esc(n)}</a>`).join('');
+ const row=c=>`<div class="rc" style="padding:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${esc(c.name)}</b>${dTier(dqual(c).t)}</div><span class="meta">${esc(c.ind)} · ${esc(c.src)}</span><div><button class="btn sm sec" data-agent="${c.id}">Open in AI Research Agent</button></div></div>`;
+ $('daiq').innerHTML=L.filter(c=>c.status==="ai").map(row).join('')||'<span class="mut">Nothing selected for AI.</span>';
+ $('dbudget').textContent=`${runsToday()}/25 runs today`;
+ const rq=L.filter(c=>c.status==="saved");$('dqh').textContent=`Research queue · ${rq.length} waiting`;$('dqueue').innerHTML=rq.map(c=>`<a href="#c${c.id}" style="font-size:13px;color:var(--mut)">${esc(c.name)}</a>`).join('');
+ $('dsaved').innerHTML=SAVED.map((s,i)=>`<button class="chip" data-sv="${i}" style="text-align:left">${esc(s.n)}</button>`).join('')||'<span class="mut">No saved searches yet.</span>';
+ $('dbriefs').innerHTML=BRIEFS.slice(0,4).map(b=>{const c=byId(b.id);return `<a href="#c${c.id}" class="rc" style="padding:10px;text-decoration:none;color:inherit"><b style="font-size:14px">${esc(c.name)}</b><span class="meta">Generated ${esc(b.d)} · ${TL[dqual(c).t]}</span></a>`}).join('')||'<span class="mut">No briefings yet.</span>';
+ const t=AIU.filter(x=>x.d.startsWith(TD)),ti=t.reduce((a,x)=>a+x.tin,0),to=t.reduce((a,x)=>a+x.tout,0),cst=estCost(ti,to);
+ $('dcost').innerHTML=[["Claude runs today",`${runsToday()} / 25`],["Tokens today",`${(ti/1000).toFixed(1)}k / ${(to/1000).toFixed(1)}k`],["Est. cost today",fmtCost(cst)]].map(([l,v])=>`<div class="act"><b style="font-size:22px">${v}</b><span>${l}</span></div>`).join('');
+ $('dcostn').textContent=cst==null?"Cost estimates appear once you enter token prices in Developer Mode. Token counts are simulated.":"Estimated from the prices you entered in Developer Mode. Token counts are simulated.";
+ $('droad').innerHTML=ROAD.map(([n,k,d,s])=>`<button class="mod" data-go="${k}">${svg(ICON[k])}<b>${n}</b><span>${d}</span><em>${s}</em></button>`).join('');}
 
 const uniq=k=>[...new Set(DC.map(c=>c[k]))].sort();
-[["f-ind","ind"],["f-ctry","ctry"],["f-model","model"],["f-mcc","mcc"]].forEach(([id,k])=>$(id).innerHTML='<option value="">Any</option>'+uniq(k).map(v=>`<option>${esc(v)}</option>`).join(''));
-const fval=()=>({name:$('f-name').value.trim(),ind:$('f-ind').value,ctry:$('f-ctry').value,model:$('f-model').value,mcc:$('f-mcc').value,kw:$('f-kw').value.trim()});
+[["f-ind","ind"],["f-ctry","ctry"],["f-size","size"],["f-model","model"],["f-mcc","mcc"]].forEach(([id,k])=>$(id).innerHTML='<option value="">Any</option>'+uniq(k).map(v=>`<option>${esc(v)}</option>`).join(''));
+const FIDS={name:'f-name',ind:'f-ind',ctry:'f-ctry',size:'f-size',model:'f-model',mcc:'f-mcc',kw:'f-kw',cry:'f-cry',exp:'f-exp',ann:'f-ann'};
+const fval=()=>Object.fromEntries(Object.entries(FIDS).map(([k,id])=>[k,$(id).value.trim()]));
 function dSearch(){const f=fval(),lw=s=>s.toLowerCase();
- const L=liveDC().filter(c=>(!f.name||lw(c.name).includes(lw(f.name)))&&(!f.ind||c.ind===f.ind)&&(!f.ctry||c.ctry===f.ctry)&&(!f.model||c.model===f.model)&&(!f.mcc||c.mcc===f.mcc)&&(!f.kw||c.kw.some(k=>lw(k).includes(lw(f.kw)))));
+ const L=liveDC().filter(c=>(!f.name||lw(c.name).includes(lw(f.name)))&&(!f.ind||c.ind===f.ind)&&(!f.ctry||c.ctry===f.ctry)&&(!f.size||c.size===f.size)&&(!f.model||c.model===f.model)&&(!f.mcc||c.mcc===f.mcc)&&(!f.kw||c.kw.some(k=>lw(k).includes(lw(f.kw))))&&(!f.cry||c.cry===f.cry)&&(!f.exp||hasExp(c))&&(!f.ann||hasAnn(c)));
  $('dcount').textContent=`${L.length} of ${liveDC().length} discovered companies`;
- $('dres').innerHTML=L.map(c=>{const q=dqual(c),canP=(q.t==="A"||q.t==="B")&&c.gate==="pass"&&c.status!=="promoted";return `<div class="rc"><div class="ch"><h3>${esc(c.name)}</h3>${dTier(q.t)}</div>
- <span class="meta">${esc(c.ind)} · ${esc(c.ctry)} · ${esc(c.model)} · MCC ${esc(c.mcc)}</span><span class="meta">${esc(c.domain)} · found via ${esc(c.src)} on ${c.found}</span>
+ $('dres').innerHTML=L.map(c=>{const q=dqual(c),canP=(q.t==="A"||q.t==="B")&&c.gate==="pass"&&c.status!=="promoted";return `<div class="rc"><div class="ch"><h3><a href="#c${c.id}" style="color:inherit">${esc(c.name)}</a></h3>${dTier(q.t)}</div>
+ <span class="meta">${esc(c.ind)} · ${esc(c.hq)} · ${esc(c.model)} · MCC ${esc(c.mcc)}</span><span class="meta">${esc(c.domain)} · found via ${esc(c.src)} on ${c.found} · size ${esc(c.size)} · crypto ${esc(c.cry.toLowerCase())}</span>
  <span class="meta">Keywords: ${c.kw.map(esc).join(", ")}</span>
- <div style="display:flex;gap:14px;font-size:13px"><span>Score <b class="tn">${q.pts??"—"}</b></span><span>Evidenced <b class="tn">${q.cov}%</b></span><span>Gate <b>${c.gate==="pass"?"Pass":c.gate==="fail"?"Fail":"Pending"}</b></span><span>${SLAB[c.status]}</span></div>
+ <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><span>Score <b class="tn">${q.pts??"—"}</b></span><span>Evidenced <b class="tn">${q.cov}%</b></span><span>Eligibility <b>${c.gate==="pass"?"Pass":c.gate==="fail"?"Fail":"Pending"}</b></span><span>${SLAB[c.status]}</span></div>
  ${c.dup!=null?`<div class="dup">Possible duplicate of CRM record "${esc(M[c.dup].n)}" (name and domain match)</div>`:""}
  ${c.gloria?'<span class="vtag" style="align-self:flex-start">Assigned to Gloria for verification</span>':""}
  <div class="acts2">${c.dup!=null?`<button class="btn sm" data-act="merge" data-id="${c.id}">Merge into existing record</button>`:c.status==="new"?`<button class="btn sm" data-act="save" data-id="${c.id}">Save to research queue</button>`:""}
  ${c.status==="saved"?`<button class="btn sm sec" data-act="ai" data-id="${c.id}">Select for AI research</button>`:""}
  ${!c.gloria&&c.status!=="new"&&c.dup==null?`<button class="btn sm sec" data-act="gloria" data-id="${c.id}">Assign to Gloria</button>`:""}
- ${canP&&c.dup==null?`<button class="btn sm sec" data-act="promote" data-id="${c.id}">Promote to Strategic Accounts</button>`:""}
- <button class="btn sm sec" data-ai="${c.id}">Research file</button></div></div>`}).join('')||'<p class="mut">No companies match these criteria.</p>';}
-['f-name','f-kw'].forEach(id=>$(id).addEventListener('input',dSearch));['f-ind','f-ctry','f-model','f-mcc'].forEach(id=>$(id).addEventListener('change',dSearch));
+ ${canP&&c.dup==null?`<button class="btn sm sec" data-act="promote" data-id="${c.id}">Promote to Strategic CRM</button>`:""}
+ <button class="btn sm sec" data-ai="${c.id}">Intelligence profile</button></div></div>`}).join('')||'<p class="mut">No companies match these criteria.</p>';
+ $('dhist').innerHTML=HIST.slice(0,10).map(h=>`<div class="ln"><div>${esc(h.a)} · <a href="#c${h.id}" style="color:var(--tq)">${esc(byId(h.id).name)}</a><small>${esc(h.d)}</small></div></div>`).join('');}
+['f-name','f-kw'].forEach(id=>$(id).addEventListener('input',dSearch));['f-ind','f-ctry','f-size','f-model','f-mcc','f-cry','f-exp','f-ann'].forEach(id=>$(id).addEventListener('change',dSearch));
 $('dform').addEventListener('submit',e=>e.preventDefault());
 $('dclear').onclick=()=>{$('dform').reset();dSearch();};
-$('dsave').onclick=()=>{const f=fval(),parts=Object.entries(f).filter(([,v])=>v).map(([,v])=>v);if(!parts.length){toast("Add at least one criterion first.");return;}SAVED.push({n:parts.join(" · "),q:f});persist();toast("Search saved.");};
-function applySaved(i){location.hash="dsearch";setTimeout(()=>{$('dform').reset();const q=SAVED[i].q;Object.entries({name:'f-name',ind:'f-ind',ctry:'f-ctry',model:'f-model',mcc:'f-mcc',kw:'f-kw'}).forEach(([k,id])=>{if(q[k])$(id).value=q[k];});dSearch();},0);}
+$('dsave').onclick=()=>{const f=fval(),parts=Object.entries(f).filter(([,v])=>v).map(([k,v])=>k==="exp"?"expanding":k==="ann"?"recent news":v);if(!parts.length){toast("Add at least one criterion first.");return;}SAVED.push({n:parts.join(" · "),q:f});persist();toast("Search saved.");};
+function applySaved(i){location.hash="dsearch";setTimeout(()=>{$('dform').reset();const q=SAVED[i].q;Object.entries(FIDS).forEach(([k,id])=>{if(q[k])$(id).value=q[k];});dSearch();},0);}
 
 function promote(c){const map=["tx","infra","crypto","legit","dm","sig"].map(k=>c.e[k][0]==null?[0,"L"]:c.e[k]);map.push(c.gate==="pass"?[4,"M"]:[2,"L"]);
- const m={n:c.name,ind:c.ind,geo:c.ctry,lo:N,hi:N,basis:"Not yet estimated. See research file",sc:map,st:2,infra:"See research file",crypto:"See research file",legit:"See research file",dm:["Not yet identified","Role research open","—"],next:c.gloria?"Gloria validation call":"Assign verification",
-  ev:(REPORT[c.id]||[]).filter(r=>r[2]==="F").slice(0,3).map(r=>[r[1],r[3],"V"]),ai:(REPORT[c.id]||[[0,"Promoted from Discovery Intelligence."]]).slice(-1)[0][1],hist:[[c.found,"Discovered via "+c.src],["2026-12-04","Promoted from Discovery Intelligence after human approval"]],approved:false};
- m.i=M.length;crmPrep(m);M.push(m);c.status="promoted";c.crm=m.i;}
+ const dm=(DMK[c.id]||[]).find(d=>d.name);
+ const m={n:c.name,ind:c.ind,geo:c.ops,lo:N,hi:N,basis:"Not yet estimated. See the intelligence profile",sc:map,st:2,infra:repF(c,"Payment infrastructure clues")?.[1]||"See the intelligence profile",crypto:repF(c,"Crypto readiness indicators")?.[1]||c.cry,legit:"See the intelligence profile",dm:dm?[dm.name,dm.title,dm.src]:["Not yet identified","Role research open","—"],next:c.gloria?"Gloria validation call":"Assign verification",
+  ev:(repOf(c)||[]).filter(r=>r[2]==="F").slice(0,3).map(r=>[r[1],r[3],"V"]),ai:nextAct(c),hist:[[c.found,"Discovered via "+c.src],[TD,"Promoted from the Intelligence Hub after human approval"]],approved:false};
+ m.i=M.length;crmPrep(m);M.push(m);c.status="promoted";c.crm=m.i;hlog(c.id,"Promoted to Strategic CRM (approved)");}
 let pend=N;
-$('dres').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const c=DC.find(x=>x.id===+b.dataset.id),a=b.dataset.act;
- if(a==="save"){c.status="saved";toast(c.name+" added to the research queue.");}
- if(a==="ai"){c.status="ai";toast(c.name+" selected for AI research.");}
- if(a==="gloria"){c.gloria=true;toast(c.name+" assigned to Gloria for verification.");}
- if(a==="merge"){const m=M[c.dup];m.hist.push(["2026-12-04",`Merged discovery record from ${c.src} (${c.name})`]);c.status="merged";toast(`Merged into "${m.n}". No duplicate was created.`);}
- if(a==="promote"){if(pend!==c.id){pend=c.id;b.textContent="Confirm: approve promotion";b.classList.remove('sec');toast("Human approval required. Click again to approve.");return;}pend=N;promote(c);toast(c.name+" promoted to Strategic Accounts at the Verified stage. No outreach was started.");}
+$('dres').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const c=byId(+b.dataset.id),a=b.dataset.act;
+ if(a==="save"){c.status="saved";hlog(c.id,"Saved to research queue");toast(c.name+" added to the research queue.");}
+ if(a==="ai"){c.status="ai";hlog(c.id,"Selected for AI research");toast(c.name+" selected for AI research. Nothing runs until you trigger it.");}
+ if(a==="gloria"){c.gloria=true;hlog(c.id,"Assigned to Gloria for verification");toast(c.name+" assigned to Gloria for verification.");}
+ if(a==="merge"){const m=M[c.dup];m.hist.push([TD,`Merged discovery record from ${c.src} (${c.name})`]);c.status="merged";hlog(c.id,`Merged into CRM record ${m.n}`);toast(`Merged into "${m.n}". No duplicate was created.`);}
+ if(a==="promote"){if(pend!==c.id){pend=c.id;b.textContent="Confirm: approve promotion";b.classList.remove('sec');toast("Human approval required. Click again to approve.");return;}pend=N;promote(c);toast(c.name+" promoted to the Strategic CRM at the Verified stage. No outreach was started.");}
  dSearch();});
 
-function dSources(){$('srctab').innerHTML=SRC.map(s=>`<tr><td><b>${s[0]}</b></td><td><span class="cost c${s[1]}">${s[1]}</span></td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td><td>${s[5]}</td><td class="num">${s[7]?`${s[6]} / ${s[7]}`:"—"}</td></tr>`).join('');}
+function dSources(){$('srctab').innerHTML=SRC.map(s=>`<tr><td><b>${s[0]}</b></td><td><span class="cost c${s[1]}">${s[1]}</span></td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td><td>${s[5]}</td><td class="tn" style="white-space:nowrap">${s[8]}</td><td class="num">${s[9]}</td><td class="num">${s[10]?`<span class="cL">${s[10]}</span>`:"0"}</td><td class="num">${s[7]?`${s[6]} / ${s[7]}`:"—"}</td></tr>`).join('');
+ const cl=SRC.find(s=>s[0]==="Claude API");cl[6]=runsToday();}
 
-const WEB={1:{url:"https://halcyon-travel.example",robots:"Allowed for /about, /press, /help/payments. Disallowed: /account (skipped)",pages:[["/about","Company description","Independent online travel agency offering package holidays and direct hotel bookings."],["/about","Products and services","Package holidays, hotel-only bookings, travel insurance add-on."],["/contact","Business locations","Registered office in Manchester, UK; customer service hub in Lisbon, Portugal."],["/help/payments","Payment methods","Visa, Mastercard, PayPal, bank transfer."],["/checkout (script tags)","Checkout technology clue","Script from a mainstream card gateway's hosted fields library."],["/press/payout-rails","Crypto-related announcement","Mentions exploring alternative payment rails. No crypto named explicitly."]]},
-5:{url:"https://verve-fitness.example",robots:"Allowed for /about, /investors. Disallowed: /members (skipped)",pages:[["/about","Company description","Membership gym chain with 180 clubs."],["/about","Products and services","Memberships, personal training, in-club retail."],["/locations","Business locations","Clubs across 22 US states."],["/membership/faq","Payment methods","Card and ACH direct debit for monthly dues."],["/join (script tags)","Checkout technology clue","Recurring-billing platform widget detected."],["/investors","Crypto-related announcement","None found."]]}};
-function dWeb(){$('wsel').innerHTML=liveDC().map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.domain)}</option>`).join('');$('wout').innerHTML='<p class="mut" style="margin:0">Choose a company and run research. Each extracted item records its source URL and retrieval time.</p>';}
-$('wrun').onclick=()=>{const id=+$('wsel').value,c=DC.find(x=>x.id===id),w=WEB[id];
- $('wout').innerHTML=w?`<div class="ch"><h3>${esc(c.name)}</h3><span class="dtag dF">robots.txt checked</span></div><p class="mut" style="margin:0;font-size:13px">${esc(w.robots)}</p>${w.pages.map(([p,k,v])=>`<div class="kv"><span class="k">${k}</span><div>${esc(v)}<small>${esc(w.url+p)} · retrieved ${TS("2026-12-04","16:5"+(p.length%9))}</small></div><span class="dtag ${v.startsWith("None")?"dU":"dF"}">${v.startsWith("None")?"Not found":"Publicly stated"}</span></div>`).join('')}`
- :`<div class="ch"><h3>${esc(c.name)}</h3><span class="dtag dU">Not yet crawled</span></div><p style="margin:0">No cached extraction for ${esc(c.domain)}. In production this queues a page-budgeted job (max 8 pages, 1 request per 10 seconds) after a robots.txt check. Demo data for this company isn't prepared.</p>`;};
+const WEB={1:{url:"https://halcyon-travel.example",robots:"Allowed: /about, /press, /help/payments, /contact. Disallowed: /account (skipped).",pages:[["/about","Company description","Independent online travel agency offering package holidays and direct hotel bookings."],["/about","Products and services","Package holidays, hotel-only bookings, travel insurance add-on."],["/contact","Geographic markets","Registered office in Manchester, UK; customer service hub in Lisbon; sells to UK and EU customers."],["/suppliers","Business model","Collects from travellers, pays hotel and tour suppliers after travel."],["/help/payments","Payment methods","Visa, Mastercard, PayPal, bank transfer."],["/checkout (script tags)","Checkout technology clue","Hosted card fields script from a mainstream card gateway."],["/help/payments","Crypto payment acceptance","None documented."],["/press/payout-rails","Expansion and announcements","Exploring alternative payment rails for supplier payouts; new Iberia routes."]]},
+5:{url:"https://verve-fitness.example",robots:"Allowed: /about, /locations, /membership, /investors. Disallowed: /members (skipped).",pages:[["/about","Company description","Membership gym chain with 180 clubs."],["/about","Products and services","Memberships, personal training, in-club retail."],["/locations","Geographic markets","Clubs across 22 US states."],["/membership/faq","Business model","Monthly recurring memberships with annual fees."],["/membership/faq","Payment methods","Card and ACH direct debit for monthly dues."],["/join (script tags)","Checkout technology clue","Recurring-billing platform widget detected."],["/investors","Crypto payment acceptance","None documented."],["/investors/news","Expansion and announcements","Plans 20 new clubs next year (investor update)."]]}};
+function dWeb(){$('wsel').innerHTML=liveDC().map(c=>`<option value="${c.id}" ${c.id===aiSel?"selected":""}>${esc(c.name)} · ${esc(c.domain)}</option>`).join('');const c=byId(+$('wsel').value);webRender(c);}
+function webRender(c){$('wout').innerHTML=c.web?`<div class="ch"><h3>${esc(c.name)}</h3><span class="dtag dF">robots.txt checked</span></div><p class="mut" style="margin:0;font-size:13px">${esc(c.web.robots)}</p>${c.web.rows.map(([p,k,v,t])=>`<div class="kv"><span class="k">${k}</span><div>${esc(v)}<small>${esc(c.web.url+p)} · retrieved ${esc(t)}</small></div>${/^None/.test(v)?KT("U"):KT("F")}</div>`).join('')}<p class="mut" style="font-size:12px;margin:10px 0 0">Cached extraction. Pages were spaced 10 seconds apart, so re-running won't fetch again until the cache expires.</p>`:'<p class="mut" style="margin:0">Choose a company and run research. Every finding records its source URL and retrieval time.</p>';}
+$('wsel').onchange=()=>webRender(byId(+$('wsel').value));
+$('wrun').onclick=()=>{const c=byId(+$('wsel').value),w=WEB[c.id];if(c.web){toast("Served from cache. No new requests were made.");return;}
+ if(!w){$('wout').innerHTML=`<div class="ch"><h3>${esc(c.name)}</h3>${KT("U")}</div><p style="margin:0">No demo extraction is prepared for ${esc(c.domain)}. In production this queues a page-budgeted job (max 8 pages, 1 request per 10 seconds) after a robots.txt check.</p>`;return;}
+ const t0=new Date();c.web={url:w.url,robots:w.robots,rows:w.pages.map((r,i)=>{const d=new Date(t0.getTime()+i*10000);return[...r,fmtD(d)+" "+d.toTimeString().slice(0,8)]})};hlog(c.id,`Website investigated (${w.pages.length} findings)`);webRender(c);};
 
-function dSig(){const cats=["all",...new Set(DSIG.map(s=>s[2]))];$('dsf').innerHTML=cats.map(k=>`<button data-c="${esc(k)}" aria-pressed="${k===dsf2}">${k==="all"?"All":esc(k.split(" ")[0])}</button>`).join('');
- $('dsigtab').innerHTML=DSIG.filter(s=>dsf2==="all"||s[2]===dsf2).map(s=>{const c=DC.find(x=>x.id===s[1]),crm=c.dup!=null?c.dup:c.crm;return `<tr><td class="tn" style="white-space:nowrap">${s[0]}</td><td>${crm!=null?`<a href="#m${crm}" style="color:var(--tq)">${esc(c.name)}</a>`:`<button class="go" data-ai="${c.id}">${esc(c.name)}</button>`}</td><td>${s[2]}</td><td>${esc(s[3])}<small style="display:block;color:var(--mut);font-size:12px;overflow-wrap:anywhere">${esc(s[4])}</small></td><td>${esc(s[5])}</td><td>${s[6]==="Verified"?'<span class="vtag">Verified</span>':'<span class="utag">Unverified</span>'}</td></tr>`}).join('');}
+function dSig(){const cats=["all",...new Set(DSIG.map(s=>s[2]))];$('dsf').innerHTML=cats.map(k=>`<button data-c="${esc(k)}" aria-pressed="${k===dsf2}">${k==="all"?"All":SIGSHORT[k]}</button>`).join('');
+ $('dsigtab').innerHTML=[...DSIG].sort((a,b)=>b[0].localeCompare(a[0])).filter(s=>dsf2==="all"||s[2]===dsf2).map(s=>{const c=byId(s[1]);return `<tr><td class="tn" style="white-space:nowrap">${s[0]}</td><td><a href="#c${c.id}" style="color:var(--tq)">${esc(c.name)}</a></td><td>${s[2]}</td><td>${esc(s[3])}<small style="display:block;color:var(--mut);font-size:12px;overflow-wrap:anywhere">${esc(s[4])}</small></td><td>${esc(s[5])}</td><td>${s[6]==="Verified"?'<span class="vtag">Verified</span>':'<span class="utag">Unverified</span>'}</td></tr>`}).join('');}
 $('dsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dsf2=b.dataset.c;dSig();});
 
-function dAI(){$('asel').innerHTML=liveDC().map(c=>`<option value="${c.id}" ${c.id===aiSel?"selected":""}>${esc(c.name)}</option>`).join('');aiRender();}
-function aiRender(){const c=DC.find(x=>x.id===aiSel)||liveDC()[0];aiSel=c.id;const r=c.report||REPORT[c.id],q=dqual(c);$('amsg').textContent="";
- $('aout').innerHTML=`<div class="ch"><h3>${esc(c.name)}</h3><div style="display:flex;gap:6px;align-items:center">${dTier(q.t)}<span class="tn">${q.pts??"—"} pts · ${q.cov}% evidenced</span></div></div>
- ${r?r.map(([k,v,t,s])=>`<div class="kv"><span class="k">${k}</span><div>${esc(v)}<small>${esc(s)}</small></div><span class="dtag d${t}">${t==="F"?"Verified fact":t==="I"?"Inference":"Unknown"}</span></div>`).join(''):`<p style="margin:0">No research summary yet. Running it uses 1 of today's 25 Claude runs. Cached source evidence is sent; nothing is fetched again.</p>`}
- <h3 style="font-size:15px;margin-top:6px">Qualification evidence</h3>${DWD.map(([k,l],i)=>{const[v,cf]=c.e[k];return `<div class="dim"><span>${l.split(" ")[0]} ${l.split(" ")[1]||""} <span class="mut">· ${WT[i]}</span></span><div class="track"><i style="width:${(v??0)*20}%;background:${v==null?"var(--line)":cf==="L"?"var(--red)":cf==="M"?"var(--tq)":"var(--em)"}"></i></div><b class="tn num">${v==null?"—":v+"/5"}</b>${v==null?'<span class="conf mut">No evidence</span>':confB(cf)}</div>`}).join('')}
- <h3 style="font-size:15px;margin-top:6px">Research notes</h3>${c.notes.map(n=>`<div class="h-i" style="padding-left:0">${esc(n)}<small>Analyst note · 2026-12-04</small></div>`).join('')}
- <textarea id="anote" placeholder="Add a research note, with its source"></textarea><div><button class="btn sec" id="anadd">Add note</button></div>`;
- $('anadd').onclick=()=>{const v=$('anote').value.trim();if(v){c.notes.push(v);aiRender();}};}
-$('asel').onchange=e=>{aiSel=+e.target.value;aiRender();};
-$('arun').onclick=()=>{const c=DC.find(x=>x.id===aiSel);if(REPORT[c.id]||c.report){$('amsg').textContent="Served from cache: this company was already researched, so no new run was used.";return;}
- if(aiUsed>=25){$('amsg').textContent="Daily cap reached. Runs resume tomorrow, or an admin can raise the cap.";return;}
- aiUsed++;c.status=c.status==="promoted"?c.status:"researched";
- c.report=[["Business overview",`${c.ind} company operating a ${c.model.toLowerCase()} model.`,"F","Discovery record from "+c.src],["Industry classification",`${c.ind} (MCC ${c.mcc}).`,"F","Discovery record"],["Geographic footprint",c.ctry+".","F","Discovery record"],["Payment infrastructure clues","No website extraction cached yet.","U","Run website research first"],["Crypto readiness indicators",c.kw.some(k=>/stablecoin|crypto/i.test(k))?"Public mentions of stablecoin use.":"No crypto signals found.",c.kw.some(k=>/stablecoin|crypto/i.test(k))?"I":"U","Keyword evidence"],["Estimated transaction potential","Unknown. No credible evidence is on file, so no estimate is made.","U","—"],["Potential Kaskade use case",c.kw.includes("cross-border")?"Cross-border settlement.":"Unclear until payment research is done.",c.kw.includes("cross-border")?"I":"U","Keyword evidence"],["Decision-maker roles to research","CFO, Head of Payments.","I","Sector pattern"],["Potential objections","Unknown until a first conversation.","U","—"],["Recommended next action","Run website research, then re-score.","I","Engine recommendation"]];
- aiRender();$('amsg').textContent=`Simulated run complete (${aiUsed}/25 today). No API call was made in this prototype.`;};
+const CMDS=["Find established international gaming merchants in Kaskade-supported markets","Identify large e-commerce businesses with publicly documented crypto payment adoption","Research companies expanding into international markets","Investigate businesses with complex cross-border payment requirements","Identify merchants with publicly disclosed payment infrastructure changes","Summarize this company's business model and potential payment requirements","Identify what information is missing before this merchant can be qualified"];
+const ASC={};
+const line=(t,k,s)=>`<div class="ln"><div>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</div>${KT(k)}</div>`;
+function assist(cmd){const q=cmd.toLowerCase().trim();if(!q)return;const ctx=byId(aiSel);const ctxMode=/summari|this company|this merchant|missing/.test(q);
+ const key=q+"|"+(ctxMode?ctx.id:"");let cached=!!ASC[key];
+ let L=liveDC(),scope=[],notes=[];
+ if(!ctxMode){if(/gaming/.test(q)){L=L.filter(c=>c.ind==="Gaming");scope.push("gaming");}
+  if(/e-?commerce/.test(q)){L=L.filter(c=>/e-commerce/i.test(c.ind+" "+c.model));scope.push("e-commerce");}
+  if(/crypto/.test(q)){L=L.filter(c=>c.cry==="Documented");scope.push("documented crypto adoption");}
+  if(/expand|international market/.test(q)){L=L.filter(hasExp);scope.push("expansion signals");}
+  if(/cross-border/.test(q)){L=L.filter(c=>c.kw.includes("cross-border"));scope.push("cross-border keywords");}
+  if(/infrastructure change/.test(q)){L=L.filter(c=>sigsOf(c.id).some(s=>s[2]==="Payment infrastructure change"));scope.push("payment infrastructure changes");}
+  if(/established/.test(q))notes.push(["\"Established\" is judged on registry age and legitimacy evidence, not company size.","I",""]);
+  if(/large/.test(q))notes.push(["\"Large\" isn't scored. Size is context only, so no company gets points for being big.","I",""]);
+  if(/supported markets/.test(q))notes.push(["Kaskade's supported markets aren't confirmed yet, so no market filter was applied. Results may include ineligible countries.","U","Pending Max"]);
+  if(!scope.length){$('asout').innerHTML=`<p class="msg" style="margin-top:10px">I can only work from cached research. Try one of the example commands, or set a context company and ask for a summary or missing information.</p>`;return;}}
+ if(!cached){const n=ctxMode?1:L.length;if(!charge(ctxMode?"Assistant command":"Assistant command",ctxMode?ctx.id:(L[0]||ctx).id,1500+600*n,400+180*n)){$('asout').innerHTML='<p class="msg" style="margin-top:10px">Daily cap of 25 runs reached. Cached answers still work.</p>';return;}ASC[key]=1;}
+ else AIU.unshift({d:nowT(),f:"Assistant command",id:ctx.id,tin:0,tout:0,cache:true});
+ const u=AIU[0];let h=`<p class="sub">${cached?"Served from cache · 0 tokens":`Simulated run · ${u.tin.toLocaleString()} tokens in / ${u.tout.toLocaleString()} out · est. cost ${fmtCost(estCost(u.tin,u.tout))}`} · ${runsToday()}/25 runs today</p>`;
+ if(ctxMode){const c=ctx,r=repOf(c);
+  if(/missing/.test(q)){const m=missingOf(c);h+=`<p class="sub">Retrieved: ${esc(c.name)} · ${r?"research summary, ":""}${c.web?"website extraction, ":""}${sigsOf(c.id).length} signals, ${(DMK[c.id]||[]).length} decision-maker records</p>`+(m.length?m.map(([k,v])=>line(`${k}: ${v}`,"U","")).join(''):line("No major gaps. Ready for human verification.","I",""));
+   h+=`<p class="sub">Next research action</p>`+line(m[0]?`Close the "${m[0][0]}" gap first: ${m[0][1]}.`:nextAct(c),"I","");}
+  else{h+=`<p class="sub">Retrieved: ${esc(c.name)} · ${r?"cached research summary":"discovery record only"}</p>`;
+   const F=r?r.filter(x=>x[2]==="F"):[[0,`${c.ind}, ${c.model.toLowerCase()} model, HQ ${c.hq}.`,"F","Discovery record from "+c.src]];
+   h+=`<p class="sub">Findings</p>`+F.map(x=>line(x[1],"F",x[3])).join('')+`<p class="sub">Possible Kaskade use cases</p>`+line(useCase(c),"I","")+`<p class="sub">Hypotheses to test</p>`+line(hypo(c),"H","Unconfirmed: test it on the first call")+`<p class="sub">Unknown</p>`+(missingOf(c).map(([k,v])=>line(`${k}: ${v}`,"U","")).join('')||line("No open gaps.","I",""))+`<p class="sub">Next research action</p>`+line(nextAct(c),"I","");}}
+ else{h+=`<p class="sub">Retrieved ${L.length} cached record${L.length===1?"":"s"} · scope: ${scope.join(", ")}</p>`+notes.map(n=>line(n[0],n[1],n[2])).join('');
+  if(!L.length)h+=line("No cached companies match. Run a discovery job on approved sources to widen the pool.","U","");
+  L.sort((a,b)=>(dqual(b).pts??-1)-(dqual(a).pts??-1)).forEach(c=>{const s=sigsOf(c.id).find(x=>x[6]==="Verified")||sigsOf(c.id)[0];const q2=dqual(c);
+   h+=`<div class="rc" style="margin-top:10px"><div class="ch"><h3><a href="#c${c.id}" style="color:inherit">${esc(c.name)}</a></h3>${dTier(q2.t,1)}</div>`+(s?line(s[3],s[6]==="Verified"?"F":"U",`${s[4]} · ${s[0]}`):line("No signal on file.","U",""))+line(useCase(c),"I","")+line(hypo(c),"H","")+(c.e.tx[0]==null?line("Transaction volume: no evidence, so no estimate.","U",""):"")+(c.gate!=="pass"?line(`Eligibility ${c.gate}: Kaskade's country list is needed.`,"U",""):"")+`</div>`;});
+  if(L.length)h+=`<p class="sub">Next research action</p>`+line(`Investigate ${L[0].name}'s public website, then generate a merchant briefing.`,"I","");}
+ $('asout').innerHTML=h;$('asbudget').textContent=`${runsToday()}/25 runs today`;}
+$('asform').addEventListener('submit',e=>{e.preventDefault();assist($('ascmd').value);});
+$('cmds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ascmd').value=b.textContent;assist(b.textContent);});
 
-function dQual(){$('wsl').innerHTML=DWD.map(([k,l],i)=>`<div class="wrow"><label for="w-${k}">${l}</label><input type="range" id="w-${k}" min="0" max="40" step="5" value="${WDRAFT[i]}" data-w="${i}"><b class="tn num">${WDRAFT[i]}</b></div>`).join('');wtot();qtab();}
+function dAI(){$('asel').innerHTML=liveDC().map(c=>`<option value="${c.id}" ${c.id===aiSel?"selected":""}>${esc(c.name)}</option>`).join('');$('cmds').innerHTML=CMDS.map(c=>`<button type="button">${esc(c)}</button>`).join('');$('asbudget').textContent=`${runsToday()}/25 runs today`;aiRender();}
+function aiRender(){const c=byId(aiSel)||liveDC()[0];aiSel=c.id;const r=repOf(c),q=dqual(c);$('amsg').textContent="";
+ $('aout').innerHTML=`<div class="ch"><h3><a href="#c${c.id}" style="color:inherit">${esc(c.name)}</a></h3><div style="display:flex;gap:6px;align-items:center">${dTier(q.t,1)}<span class="tn">${q.pts??"—"} pts · ${q.cov}% evidenced</span></div></div>
+ ${r?r.map(([k,v,t,s])=>`<div class="kv"><span class="k">${k}</span><div>${esc(v)}<small>${esc(s)}</small></div>${KT(t)}</div>`).join(''):`<p style="margin:0">No research summary yet. Running it uses 1 of today's 25 Claude runs. Cached source evidence is sent; nothing is fetched again.</p>`}
+ <h3 style="font-size:15px;margin-top:6px">Research notes</h3>${c.notes.map(n=>`<div class="h-i" style="padding-left:0">${esc(n)}<small>Analyst note</small></div>`).join('')}
+ <textarea id="anote" placeholder="Add a research note, with its source"></textarea><div><button class="btn sec" id="anadd">Add note</button></div>`;
+ $('anadd').onclick=()=>{const v=$('anote').value.trim();if(v){c.notes.push(v);hlog(c.id,"Research note added");aiRender();}};}
+$('asel').onchange=e=>{aiSel=+e.target.value;aiRender();$('asout').innerHTML="";};
+$('arun').onclick=()=>{const c=byId(aiSel);if(repOf(c)){AIU.unshift({d:nowT(),f:"AI research",id:c.id,tin:0,tout:0,cache:true});$('amsg').textContent="Served from cache: this company was already researched, so no new run was used.";return;}
+ if(!charge("AI research",c.id,3200,650)){$('amsg').textContent="Daily cap reached. Runs resume tomorrow, or an admin can raise the cap.";return;}
+ c.status=c.status==="promoted"?c.status:"researched";hlog(c.id,"AI research summary generated");
+ const w=c.web?c.web.rows:[];const wf=l=>w.find(r=>r[1]===l);
+ c.report=[["Business overview",wf("Company description")?.[2]||`${c.ind} company operating a ${c.model.toLowerCase()} model.`,"F",wf("Company description")?c.web.url+"/about":"Discovery record from "+c.src],["Industry classification",`${c.ind} (MCC ${c.mcc}).`,"F","Discovery record"],["Geographic footprint",`HQ ${c.hq}; operating in ${c.ops}.`,"F","Discovery record"],["Payment infrastructure clues",wf("Checkout technology clue")?.[2]||"No website extraction cached yet.",wf("Checkout technology clue")?"F":"U",wf("Checkout technology clue")?"Website extraction":"Investigate the public website first"],["Crypto readiness indicators",c.cry==="Documented"?"Publicly documented stablecoin use.":"No documented crypto acceptance.",c.cry==="Documented"?"F":"U",c.cry==="Documented"?sigsOf(c.id).find(s=>s[2]==="Crypto payment adoption")?.[4]||"Signal feed":"—"],["Estimated transaction potential","Unknown. No credible evidence is on file, so no estimate is made.","U","—"],["Potential Kaskade use case",useCase(c),"I","Keyword and signal evidence"],["Decision-maker roles to research","CFO, Head of Payments.","I","Sector pattern"],["Potential objections","Unknown until a first conversation.","U","—"],["Recommended next action",c.web?"Generate a merchant briefing for Max.":"Investigate the public website, then re-score.","I","Engine recommendation"]];
+ aiRender();$('amsg').textContent=`Simulated run complete (${runsToday()}/25 today). No API call was made in this prototype.`;};
+
+function dDMF(){$('dmsel').innerHTML=liveDC().map(c=>`<option value="${c.id}" ${c.id===aiSel?"selected":""}>${esc(c.name)}</option>`).join('');$('snrole').innerHTML=ROLES.map(r=>`<option>${r}</option>`).join('');dmRender();}
+function dmRender(){const c=byId(+$('dmsel').value),L=DMK[c.id]||[];
+ $('dmtab').innerHTML=ROLES.map(r=>{const p=L.filter(x=>x.role===r).slice(-1)[0];return p?`<tr><td><b>${r}</b></td><td>${p.name?esc(p.name):'<span class="utag">Name not sourced</span>'}${p.url?`<small style="display:block"><a href="${esc(p.url)}" style="color:var(--tq);overflow-wrap:anywhere" rel="noopener">Profile link</a></small>`:""}</td><td>${esc(p.title)}</td><td>${p.srcUrl?`<a href="${esc(p.srcUrl)}" style="color:var(--tq)">${esc(p.src)}</a>`:esc(p.src)}<small style="display:block;color:var(--mut);font-size:12px">${esc(p.method)}</small></td><td class="tn">${esc(p.verified)}</td><td>${confB(p.conf)}</td></tr>`:`<tr><td><b>${r}</b></td><td><span class="utag">Not identified</span></td><td class="mut">—</td><td class="mut">No reliable source yet</td><td></td><td></td></tr>`}).join('');
+ const S=L.filter(x=>x.method==="Sales Navigator (manual)");
+ $('snlog').innerHTML=S.map(p=>`<div class="rc" style="margin-bottom:8px"><b style="font-size:14px">${esc(p.name||"Name not recorded")} · ${esc(p.title)}</b><span class="meta">${esc(p.role)} · ${esc(p.rel)} · recorded ${esc(p.verified)}</span>${p.mutual?`<span class="meta">Mutual connections: ${esc(p.mutual)}</span>`:""}${p.path?`<span class="meta">Introduction path: ${esc(p.path)}</span>`:""}${p.notes?`<span class="meta">Notes: ${esc(p.notes)}</span>`:""}</div>`).join('')||'<p class="mut" style="margin:0">No manual verifications for this company yet.</p>';}
+$('dmsel').onchange=dmRender;
+$('snsave').onclick=()=>{const c=byId(+$('dmsel').value),url=$('snurl').value.trim(),title=$('sntitle').value.trim();
+ if(url&&!/^https:\/\/(www\.)?linkedin\.com\/(in|sales)\//.test(url)){$('snmsg').textContent="Use a linkedin.com/in/ or /sales/ profile URL.";return;}
+ if(!title){$('snmsg').textContent="Add the job title you confirmed.";return;}
+ (DMK[c.id]=DMK[c.id]||[]).push({role:$('snrole').value,name:$('snname').value.trim()||N,title,url:url||N,src:"Manual Sales Navigator check by Nae",srcUrl:N,verified:TD,conf:"M",method:"Sales Navigator (manual)",rel:$('snrel').value,mutual:$('snmutual').value.trim(),path:$('snpath').value.trim(),notes:$('snnotes').value.trim()});
+ hlog(c.id,`Decision-maker verified manually (${$('snrole').value})`);$('snform').reset();$('snmsg').textContent="Recorded. Confidence stays Medium until a second source agrees.";dmRender();};
+
+function dQual(){$('wsl').innerHTML=DWD.map(([k,l],i)=>`<div class="wrow"><label for="w-${k}">${l}</label><input type="range" id="w-${k}" min="0" max="40" step="5" value="${WDRAFT[i]}" data-w="${i}"><b class="tn num">${WDRAFT[i]}</b></div>`).join('');
+ $('critbox').innerHTML=DWD.map(([k,l])=>`<label class="lbl" for="cr-${k}">${l}</label><textarea id="cr-${k}" data-cr="${k}" rows="2">${esc(CRIT[k])}</textarea>`).join('');wtot();qtab();qBreak();}
 function wtot(){const t=WDRAFT.reduce((a,b)=>a+b,0);$('wtot').textContent=`Total ${t} / 100`;$('wmsg').textContent=t===100?"":`Weights must total 100 to apply. Scores still use the last valid set.`;if(t===100)WT=[...WDRAFT];}
-function qtab(){$('qtab').innerHTML=liveDC().map(c=>{const q=dqual(c);return `<tr><td><b>${esc(c.name)}</b>${c.ov?`<small style="display:block;color:var(--gold);font-size:12px">Override: ${esc(c.ov.note)}</small>`:""}</td><td class="num">${q.pts??"—"}</td><td class="num">${q.cov}%</td><td>${dTier(q.t)}</td><td><button class="btn sm sec" data-ov="${c.id}">${c.ov?"Edit":"Override"}</button></td></tr>`}).join('');}
-$('wsl').addEventListener('input',e=>{const r=e.target.closest('[data-w]');if(!r)return;WDRAFT[+r.dataset.w]=+r.value;r.nextElementSibling.textContent=r.value;wtot();qtab();});
+function qtab(){$('qtab').innerHTML=liveDC().map(c=>{const q=dqual(c);return `<tr class="click" data-q="${c.id}" tabindex="0" style="${c.id===qSel?"background:var(--el)":""}"><td><b>${esc(c.name)}</b>${c.ov?`<small style="display:block;color:var(--gold);font-size:12px">Tier override: ${esc(c.ov.note)}</small>`:""}</td><td class="num">${q.pts??"—"}</td><td class="num">${q.cov}%</td><td>${dTier(q.t,1)}</td><td><button class="btn sm sec" data-ov="${c.id}">Override tier</button></td></tr>`}).join('');}
+function qBreak(){const c=byId(qSel);if(!c||c.status==="merged"){$('qbd').innerHTML="";return;}const q=dqual(c);
+ const audit=[...c.adj.map(a=>[a.d,`${a.dim}: ${a.old??"no evidence"} → ${a.nw??"no evidence"}`,a.reason]),...c.ovh.map(o=>[o.d,`Tier override: ${TL[o.from]||o.from} → ${TL[o.to]}`,o.note])].sort((a,b)=>b[0].localeCompare(a[0]));
+ $('qbd').innerHTML=`<div class="ch"><h3>Score breakdown · <a href="#c${c.id}" style="color:var(--tq)">${esc(c.name)}</a></h3><div style="display:flex;gap:8px;align-items:center">${dTier(q.t,1)}<span class="tn">${q.pts??"—"} pts · ${q.cov}% evidenced</span></div></div>
+ ${c.gate==="fail"?'<p class="cL" style="margin:0">Disqualified at the eligibility gate. Scores are kept for the record only.</p>':""}
+ <table class="stack"><thead><tr><th>Dimension</th><th class="num">Points</th><th>Explanation and evidence</th><th>Confidence</th><th>Missing information</th></tr></thead><tbody>${DWD.map(([k,l],i)=>{const[v,cf]=c.e[k];const pts=v==null?"—":Math.round(v/5*WT[i]*10)/10;
+  return `<tr><td><b>${l}</b><small style="display:block;color:var(--mut);font-size:12px">${v==null?"No score":v+"/5"} · weight ${WT[i]}</small></td><td class="num">${pts}</td><td>${v==null?"No evidence on file, so no points were given.":`${v>=4?"Strong":v===3?"Some":"Weak"} evidence of ${PHR[k]}, from ${esc(c.src)}.`}<small style="display:block;font-size:12px;overflow-wrap:anywhere"><a href="${esc(srcUrl(c))}" style="color:var(--tq)">${esc(srcUrl(c))}</a></small></td><td>${v==null?'<span class="conf mut">None</span>':confB(cf)}</td><td>${v==null||cf==="L"?esc(MISS[k]):'<span class="mut">—</span>'}</td></tr>`}).join('')}</tbody></table>
+ <div class="bento" style="margin-top:6px"><div class="s6" style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:15px">Manual score adjustment</h3><div class="fgrid"><label>Dimension<select id="adjdim">${DWD.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>New score<select id="adjval"><option value="">No evidence</option>${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label></div><label class="lbl" for="adjr">Reason (required)</label><textarea id="adjr" rows="2" placeholder="What new evidence supports this?"></textarea><div><button class="btn sec" id="adjsave">Save adjustment</button></div><span class="msg" id="adjmsg"></span></div>
+ <div class="s6"><h3 style="font-size:15px">Audit trail</h3>${audit.map(a=>`<div class="ln"><div>${esc(a[1])}<small>${esc(a[0])} · Nae · ${esc(a[2])}</small></div></div>`).join('')||'<p class="mut" style="margin:0">No manual changes yet.</p>'}</div></div>`;
+ $('adjsave').onclick=()=>{const k=$('adjdim').value,r=$('adjr').value.trim();if(r.length<10){$('adjmsg').textContent="Add a reason of at least a few words. Adjustments are audited.";return;}const nv=$('adjval').value===""?N:+$('adjval').value,old=c.e[k][0];
+  c.adj.push({d:nowT(),dim:DWD.find(d=>d[0]===k)[1],old,nw:nv,reason:r});c.e[k]=[nv,nv==null?"L":"M"];hlog(c.id,"Score adjusted manually");qtab();qBreak();};}
+$('wsl').addEventListener('input',e=>{const r=e.target.closest('[data-w]');if(!r)return;WDRAFT[+r.dataset.w]=+r.value;r.nextElementSibling.textContent=r.value;wtot();qtab();qBreak();});
+$('critbox').addEventListener('input',e=>{const t=e.target.closest('[data-cr]');if(t)CRIT[t.dataset.cr]=t.value;});
 $('wreset').onclick=()=>{WDRAFT=DWD.map(d=>d[2]);WT=[...WDRAFT];dQual();};
 let ovId=N;
-$('qtab').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;ovId=+b.dataset.ov;const c=DC.find(x=>x.id===ovId);$('ovbox').hidden=false;$('ovt').textContent="Manual override: "+c.name;$('ovnote').value=c.ov?c.ov.note:"";$('ovmsg').textContent="";$('ovbox').scrollIntoView({behavior:"smooth",block:"nearest"});});
-$('ovsave').onclick=()=>{const n=$('ovnote').value.trim();if(n.length<10){$('ovmsg').textContent="Add a reason of at least a few words. Overrides are audited.";return;}DC.find(x=>x.id===ovId).ov={t:$('ovtier').value,note:n};$('ovbox').hidden=true;qtab();toast("Override saved and logged.");};
+$('qtab').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(b){ovId=+b.dataset.ov;const c=byId(ovId);$('ovbox').hidden=false;$('ovt').textContent="Manual tier override: "+c.name;$('ovnote').value="";$('ovmsg').textContent="";$('ovbox').scrollIntoView({behavior:"smooth",block:"nearest"});return;}
+ const r=e.target.closest('[data-q]');if(r){qSel=+r.dataset.q;qtab();qBreak();}});
+$('ovsave').onclick=()=>{const n=$('ovnote').value.trim();if(n.length<10){$('ovmsg').textContent="Add a reason of at least a few words. Overrides are audited.";return;}const c=byId(ovId),from=dqual(c).t;c.ov={t:$('ovtier').value,note:n};c.ovh.push({d:nowT(),from,to:c.ov.t,note:n});hlog(c.id,"Tier overridden manually");$('ovbox').hidden=true;qSel=c.id;qtab();qBreak();toast("Override saved to the audit trail.");};
 $('ovcancel').onclick=()=>$('ovbox').hidden=true;
 
-function dUsage(){$('uk1').textContent=`${aiUsed} / 25`;$('uk4').textContent=SRC.filter(s=>s[1]==="Paid").length;
- $('ubars').innerHTML=SRC.filter(s=>s[7]).map(s=>{const p=s[6]/s[7]*100;return `<div class="rowbar" style="grid-template-columns:200px minmax(0,1fr) 70px"><span>${s[0]}</span><div class="meter"><i style="width:${p}%;background:${p>80?"var(--amb)":"var(--em)"}"></i></div><span class="tn num">${s[6]}/${s[7]}</span></div>`}).join('');
- $('uerr').innerHTML=[["16:21","GDELT","Throttled: our 5-second cap delayed 3 requests"],["15:02","Public website","Skipped /account on halcyon-travel.example: disallowed by robots.txt"],["11:47","Companies House","HTTP 404 for a dissolved company number; record marked stale"]].map(([t,s,m])=>`<div><b class="tn">${t}</b> · ${s}<br><span class="mut">${m}</span></div>`).join('');}
+const SFMAP=[["Company name","Account.Name"],["Website","Account.Website"],["Industry","Account.Industry"],["HQ country","Account.BillingCountry"],["Lead source","Account.AccountSource"],["Hub tier","Account.Kaskade_Tier__c"],["Qualification score","Account.Kaskade_Score__c"],["Evidence coverage %","Account.Kaskade_Evidence_Pct__c"],["Qualification notes","Account.Kaskade_Qualification_Notes__c"],["Evidence links","Account.Kaskade_Evidence_Links__c"],["Hub record ID","Account.Kaskade_Hub_Id__c (external ID)"],["Existing CRM match","Used for upsert: update, don't create"]];
+let SFSEL={};
+const sfCands=()=>liveDC().filter(c=>c.status==="promoted"||(c.gate==="pass"&&["A","B"].includes(dqual(c).t)));
+function dSFH(){const L=sfCands();L.forEach(c=>{if(SFSEL[c.id]==null)SFSEL[c.id]=dqual(c).t==="A";});
+ $('sftab').innerHTML=L.map(c=>{const m=crmMatch(c),q=dqual(c);return `<tr><td><input type="checkbox" data-sf="${c.id}" ${SFSEL[c.id]?"checked":""} aria-label="Include ${esc(c.name)}" style="width:20px;height:20px;accent-color:var(--em)"></td><td><a href="#c${c.id}" style="color:inherit"><b>${esc(c.name)}</b></a></td><td>${dTier(q.t)}</td><td>${m>=0?`<span class="dup" style="padding:1px 6px">Matches "${esc(M[m].n)}": will update, not create</span>`:'<span class="vtag">No duplicate</span>'}</td><td>Kaskade Intelligence Hub · ${esc(c.src)}</td></tr>`}).join('')||'<tr><td colspan="5" class="mut">No companies are ready yet.</td></tr>';
+ $('sfmap').innerHTML=SFMAP.map(([a,b])=>`<tr><td>${a}</td><td><code style="font-size:12px;overflow-wrap:anywhere">${b}</code></td></tr>`).join('');sfBtns();}
+function sfBtns(){const n=Object.entries(SFSEL).filter(([id,v])=>v&&sfCands().some(c=>c.id===+id)).length,ok=$('sfok').checked&&n>0;$('sfexp').disabled=!ok;$('sfcopy').disabled=!ok;$('sfmsg').textContent=n?`${n} record${n>1?"s":""} selected.${$('sfok').checked?"":" Tick the approval box to enable export."}`:"Select at least one record.";}
+const cq=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+function sfCSV(){const H=["Kaskade_Hub_Id__c","Name","Website","Industry","BillingCountry","AccountSource","Kaskade_Tier__c","Kaskade_Score__c","Kaskade_Evidence_Pct__c","Kaskade_Qualification_Notes__c","Kaskade_Evidence_Links__c","Existing_CRM_Match"];
+ const rows=sfCands().filter(c=>SFSEL[c.id]).map(c=>{const q=dqual(c),m=crmMatch(c),links=[srcUrl(c),...sigsOf(c.id).map(s=>s[4])];return[`KIH-${String(c.id).padStart(4,"0")}`,c.name,"https://"+c.domain,c.ind,c.ctry,"Kaskade Intelligence Hub",TL[q.t],q.pts??"",q.cov,`${TL[q.t]}. ${useCase(c)} Missing: ${missingOf(c).map(x=>x[0]).join("; ")||"none"}. Demo data.`,links.join(" | "),m>=0?M[m].n:""];});
+ return[H,...rows].map(r=>r.map(cq).join(",")).join("\r\n");}
+$('sftab').addEventListener('change',e=>{const b=e.target.closest('[data-sf]');if(b){SFSEL[+b.dataset.sf]=b.checked;sfBtns();}});
+$('sfok').addEventListener('change',sfBtns);
+$('sfexp').onclick=()=>{const csv=sfCSV();$('sfpre').hidden=false;$('sfpre').textContent=csv;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`kaskade-salesforce-accounts-${TD}.csv`;document.body.appendChild(a);a.click();a.remove();}catch(e){}
+ sfCands().filter(c=>SFSEL[c.id]).forEach(c=>hlog(c.id,"Exported to Salesforce CSV"));$('sfmsg').textContent="CSV exported. Import it with Salesforce's Data Import Wizard. Nothing was sent to Salesforce.";};
+$('sfcopy').onclick=async()=>{const csv=sfCSV();$('sfpre').hidden=false;$('sfpre').textContent=csv;try{await navigator.clipboard.writeText(csv);$('sfmsg').textContent="CSV copied.";}catch(e){$('sfmsg').textContent="Copy isn't available here. Select the preview text instead.";}};
 
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ai]');if(a&&!e.target.closest('[data-act]')){aiSel=+a.dataset.ai;location.hash="airesearch";if(location.hash==="#airesearch")dAI();}
+function dUsage(){const t=AIU.filter(x=>x.d.startsWith(TD)),ti=t.reduce((a,x)=>a+x.tin,0),to=t.reduce((a,x)=>a+x.tout,0),cst=estCost(ti,to);
+ $('uk1').textContent=`${runsToday()} / 25`;$('uk2').textContent=`${ti.toLocaleString()} / ${to.toLocaleString()}`;$('uk3').textContent=fmtCost(cst);$('uk3d').textContent=cst==null?"Enter token prices to estimate":"From your token prices";
+ $('uk4').textContent=Math.round(AIU.filter(x=>x.cache).length/Math.max(1,AIU.length)*100)+"%";
+ const fr=SRC.filter(s=>s[1]==="Free"),pd=SRC.filter(s=>s[1]!=="Free");
+ $('ufp').innerHTML=`<div><b class="tn">${fr.length}</b> free · <b class="tn">${pd.length}</b> restricted or paid</div>`+SRC.map(s=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(s[0].replace(/ \(.*\)/,""))}</span><span class="cost c${s[1]}">${s[1]}</span></div>`).join('');
+ SRC.find(s=>s[0]==="Claude API")[6]=runsToday();
+ $('ubars').innerHTML=SRC.filter(s=>s[7]).map(s=>{const p=s[6]/s[7]*100;return `<div class="rowbar" style="grid-template-columns:190px minmax(0,1fr) 70px"><span>${esc(s[0])}</span><div class="meter"><i style="width:${p}%;background:${p>80?"var(--amb)":"var(--em)"}"></i></div><span class="tn num">${s[6]}/${s[7]}</span></div>`}).join('');
+ $('ujobs').innerHTML=JOBS.map(j=>`<tr><td class="tn" style="white-space:nowrap">${esc(j[0])}</td><td>${esc(j[1])}</td><td>${esc(j[2])}</td><td>${j[3]==="Failed"?'<span class="conf cL">Failed</span>':'<span class="vtag">Completed</span>'}</td><td class="num">${j[4]}</td></tr>`).join('');
+ $('uai').innerHTML=AIU.slice(0,10).map(a=>`<tr><td class="tn" style="white-space:nowrap">${esc(a.d)}</td><td>${esc(a.f)}${a.cache?' <span class="vtag">Cache hit</span>':""}</td><td>${esc(byId(a.id)?.name||"—")}</td><td class="num">${a.tin.toLocaleString()}</td><td class="num">${a.tout.toLocaleString()}</td><td class="num">${fmtCost(estCost(a.tin,a.tout))}</td></tr>`).join('');
+ const nEv=Object.values(REPORT).reduce((a,r)=>a+r.length,0)+DC.reduce((a,c)=>a+(c.report?c.report.length:0)+(c.web?c.web.rows.length:0),0);
+ $('udb').innerHTML=[["discovered_companies",DC.length],["company_evidence",nEv],["company_signals",DSIG.length],["decision_makers",Object.values(DMK).reduce((a,l)=>a+l.length,0)],["research_summaries",DC.filter(c=>repOf(c)).length],["merchant_briefings",BRIEFS.length],["score_adjustments",DC.reduce((a,c)=>a+c.adj.length+c.ovh.length,0)],["saved_searches",SAVED.length],["research_activity_logs",HIST.length+AIU.length]].map(([k,v])=>`<div class="rowbar" style="grid-template-columns:190px minmax(0,1fr) 40px"><code style="font-size:12px">${k}</code><div class="meter"><i style="width:${Math.min(100,v*3)}%;background:var(--tq)"></i></div><span class="tn num">${v}</span></div>`).join('');
+ $('uerr').innerHTML=ERRS.map(([t,s,m])=>`<div><b class="tn">${esc(t)}</b> · ${esc(s)}<br><span class="mut">${esc(m)}</span></div>`).join('');
+ $('ucache').innerHTML=liveDC().filter(c=>repOf(c)||c.web||c.brief).map(c=>`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><a href="#c${c.id}" style="color:inherit">${esc(c.name)}</a><span>${repOf(c)?'<span class="aitag">Summary</span> ':""}${c.web?'<span class="vtag">Website</span> ':""}${c.brief?'<span class="tier tA" style="height:auto">Briefing</span>':""}</span></div>`).join('')||'<span class="mut">Nothing cached yet.</span>';
+ $('upin').value=PRICE.in??"";$('upout').value=PRICE.out??"";}
+['upin','upout'].forEach(id=>$(id).addEventListener('change',()=>{const p=v=>{const n=parseFloat(v);return isFinite(n)&&n>=0?n:N};PRICE={in:p($('upin').value),out:p($('upout').value)};try{localStorage.setItem('kx-price',JSON.stringify(PRICE));}catch(e){}dUsage();}));
+
+function cprof(id){const c=byId(id);if(!c)return;const q=dqual(c),r=repOf(c),w=c.web?c.web.rows:[],wf=l=>w.find(x=>x[1]===l),S=[...sigsOf(c.id)].sort((a,b)=>b[0].localeCompare(a[0])),D=DMK[c.id]||[],miss=missingOf(c);
+ const fact=(lab,val,k,src)=>`<div class="fact"><div class="lbl">${lab} ${KT(k)}</div>${esc(val)}${src?`<small class="mut" style="display:block;font-size:12px;overflow-wrap:anywhere">${esc(src)}</small>`:""}</div>`;
+ const fin=repF(c,"Estimated transaction potential");
+ $('cprof').innerHTML=`<button class="back" data-go="dsearch">← Discovery Engine</button>
+ <div class="head"><div><span class="demo">Demonstration record · fictional company</span><h1>${esc(c.name)} ${dTier(q.t,1)}</h1><p>${esc(c.domain)} · found via ${esc(c.src)} on ${c.found} · ${SLAB[c.status]}${c.dup!=null&&c.status!=="merged"?` · possible duplicate of CRM record "${esc(M[c.dup].n)}"`:""}</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" data-agent="${c.id}">Open in AI Research Agent</button>${c.crm!=null?`<a class="btn sec" href="#m${c.crm}" style="text-decoration:none;display:inline-flex;align-items:center">Open CRM record</a>`:""}</div></div>
+ <div class="prof"><div style="display:flex;flex-direction:column;gap:14px">
+ <div class="card"><h3>Company overview</h3><p style="margin:0">${esc(r?repF(c,"Business overview")?.[1]||"":wf("Company description")?.[2]||"Not yet researched. Investigate the public website or run AI research.")}</p></div>
+ <div class="facts">${fact("Industry",`${c.ind} · MCC ${c.mcc}`,"F","Discovery record")}${fact("Headquarters",c.hq,"F","Discovery record")}${fact("Operating countries",c.ops,"F",wf("Geographic markets")?c.web.url+"/contact":"Discovery record")}${fact("Business model",repF(c,"Business model")?.[1]||wf("Business model")?.[2]||c.model,repF(c,"Business model")?.[2]||"F",repF(c,"Business model")?.[3]||"Discovery record")}${fact("Company size (context only, not scored)",c.size,c.size==="Unknown"?"U":"F",c.sizeSrc)}${fact("Publicly available financial information",fin&&fin[2]==="F"?fin[1]:c.src==="SEC EDGAR"?"SEC filer: financial statements not yet retrieved.":"Unknown. No public financial statements on file.",fin&&fin[2]==="F"?"F":"U",fin&&fin[2]==="F"?fin[3]:"")}</div>
+ <div class="card"><h3>Payment infrastructure observations</h3>${[wf("Payment methods"),wf("Checkout technology clue")].filter(Boolean).map(x=>line(x[2],"F",`${c.web.url+x[0]} · retrieved ${x[3]}`)).join('')||(repF(c,"Payment infrastructure clues")?line(repF(c,"Payment infrastructure clues")[1],repF(c,"Payment infrastructure clues")[2],repF(c,"Payment infrastructure clues")[3]):line("No observations yet. Run Web Intelligence on this company.","U",""))}</div>
+ <div class="card"><h3>Crypto readiness indicators</h3>${line(c.cry==="Documented"?"Publicly documented crypto or stablecoin use.":c.cry==="Not documented"?"No documented crypto acceptance.":"Unknown. No evidence either way.",c.cry==="Documented"?"F":"U",(S.find(s=>s[2]==="Crypto payment adoption")||[])[4]||"")}${repF(c,"Crypto readiness indicators")&&repF(c,"Crypto readiness indicators")[2]==="I"?line(repF(c,"Crypto readiness indicators")[1],"I",repF(c,"Crypto readiness indicators")[3]):""}</div>
+ <div class="card"><h3>Potential Kaskade use cases</h3>${line(useCase(c),"I","")}${line(hypo(c),"H","Test on the first conversation")}</div>
+ <div class="card"><h3>Market signals</h3>${S.map(s=>line(`${s[3]} (${SIGSHORT[s[2]]}). ${s[5]}.`,s[6]==="Verified"?"F":"U",`${s[4]} · ${s[0]}`)).join('')||line("No signals on file.","U","")}</div>
+ <div class="card"><h3>Research evidence</h3>${r?r.map(x=>line(`${x[0]}: ${x[1]}`,x[2],x[3])).join(''):line("No research summary yet.","U","")}${w.map(x=>line(`${x[1]}: ${x[2]}`,/^None/.test(x[2])?"U":"F",`${c.web.url+x[0]} · retrieved ${x[3]}`)).join('')}</div>
+ </div><div style="display:flex;flex-direction:column;gap:14px">
+ <div class="card ai"><div class="ch"><h3>Executive briefing for Max</h3><span class="aitag">AI-generated</span></div><div id="bbox">${c.brief?`<div class="brief">${c.brief.lines.map(([k,v,t])=>line(`${k}: ${v}`,t,"")).join('')}</div><small class="mut">Generated ${esc(c.brief.d)} · cached</small>`:'<p class="mut" style="margin:0;font-size:14px">No briefing yet. It uses 1 of today\'s Claude runs and draws only on the evidence on this page.</p>'}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="genb">${c.brief?"Regenerate Merchant Briefing":"Generate Merchant Briefing"}</button>${c.brief?'<button class="btn sec" id="copyb">Copy briefing</button>':""}</div><span class="msg" id="bmsg"></span></div>
+ <div class="card"><div class="ch"><h3>Qualification score</h3><span class="tn" style="font-size:22px;font-weight:600">${q.pts??"—"}<span class="mut" style="font-size:13px"> / 100 · ${q.cov}% evidenced</span></span></div>
+ ${DWD.map(([k,l],i)=>{const[v,cf]=c.e[k];return `<div class="dim"><span>${l.split(" ").slice(0,2).join(" ")} <span class="mut">· ${WT[i]}</span></span><div class="track"><i style="width:${(v??0)*20}%;background:${v==null?"var(--line)":cf==="L"?"var(--red)":cf==="M"?"var(--tq)":"var(--em)"}"></i></div><b class="tn num">${v==null?"—":v+"/5"}</b>${v==null?'<span class="conf mut">None</span>':confB(cf)}</div>`}).join('')}
+ <div><button class="btn sec sm" data-qgo="${c.id}">Full breakdown in Whale Scoring</button></div></div>
+ <div class="card"><div class="ch"><h3>Decision-makers</h3><button class="go" data-dmgo="${c.id}">Decision Maker Finder →</button></div>${D.length?D.map(p=>line(`${p.name||"Name not sourced"} · ${p.title}`,p.method==="Public source"&&p.conf==="H"?"F":"I",`${p.src} · verified ${p.verified}`)).join(''):line("No decision-makers identified yet. Roles to research: CFO, Head of Payments.","U","")}</div>
+ <div class="card"><h3>Missing information</h3>${miss.map(([k,v])=>line(`${k}: ${v}`,"U","")).join('')||line("No major gaps.","I","")}</div>
+ <div class="card"><h3>Recommended next steps</h3>${line(nextAct(c),"I","")}${c.status!=="promoted"&&c.gate==="pass"&&["A","B"].includes(q.t)?line("Eligible for promotion to the Strategic CRM after human approval.","I",""):""}</div>
+ <div class="card"><h3>Research history</h3><div class="hist">${HIST.filter(h=>h.id===c.id).map(h=>`<div class="h-i">${esc(h.a)}<small>${esc(h.d)}</small></div>`).join('')}</div></div>
+ </div></div>`;
+ $('genb').onclick=()=>{if(!charge("Merchant briefing",c.id,2400,460)){$('bmsg').textContent="Daily cap reached.";return;}c.brief=makeBrief(c);BRIEFS.unshift({id:c.id,d:c.brief.d});hlog(c.id,"Merchant briefing generated");cprof(id);$('bmsg').textContent="Simulated briefing generated from this page's evidence. No API call was made.";};
+ if($('copyb'))$('copyb').onclick=async()=>{try{await navigator.clipboard.writeText(briefText(c));$('bmsg').textContent="Briefing copied.";}catch(e){$('bmsg').textContent="Copy isn't available here.";}};}
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ai]');if(a&&!e.target.closest('[data-act]')){location.hash="c"+a.dataset.ai;return;}
+ const g=e.target.closest('[data-agent]');if(g){aiSel=+g.dataset.agent;if(location.hash==="#airesearch")dAI();else location.hash="airesearch";return;}
+ const qg=e.target.closest('[data-qgo]');if(qg){qSel=+qg.dataset.qgo;location.hash="qualify";return;}
+ const dg=e.target.closest('[data-dmgo]');if(dg){aiSel=+dg.dataset.dmgo;location.hash="dmf";return;}
  const s=e.target.closest('[data-sv]');if(s)applySaved(+s.dataset.sv);});
-const RENDER={overview,intel,strategic,people,outreach,pipeline,signals,discovery:dOverview,dsearch:dSearch,sources:dSources,webres:dWeb,dsignals:dSig,airesearch:dAI,qualify:dQual,usage:dUsage};
+document.addEventListener('keydown',e=>{if(e.key!=="Enter")return;const a=e.target.closest('[data-ai]');if(a&&a.tagName!=="BUTTON"){location.hash="c"+a.dataset.ai;return;}const q=e.target.closest('[data-q]');if(q&&e.target.tagName!=="BUTTON"){qSel=+q.dataset.q;qtab();qBreak();}});
+const RENDER={overview,intel,strategic,people,outreach,pipeline,signals,discovery:dOverview,dsearch:dSearch,sources:dSources,webres:dWeb,dsignals:dSig,airesearch:dAI,dmf:dDMF,qualify:dQual,sfh:dSFH,usage:dUsage};
 function route(){const h=location.hash.slice(1);let v=NAV.some(n=>n[0]===h)?h:"overview";
- const pm=/^m(\d+)$/.exec(h);if(pm&&M[+pm[1]]){v="profile";profile(+pm[1]);}else RENDER[v]&&RENDER[v]();
+ const pm=/^m(\d+)$/.exec(h),pc=/^c(\d+)$/.exec(h);if(pc&&byId(+pc[1])){v="cprof";cprof(+pc[1]);}else if(pm&&M[+pm[1]]){v="profile";profile(+pm[1]);}else RENDER[v]&&RENDER[v]();
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
- const navKey=v==="profile"?"intel":v;
+ const navKey=v==="profile"?"intel":v==="cprof"?"dsearch":v;
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+navKey));
  drawer(false);scrollTo(0,0);}
 addEventListener('hashchange',route);route();
